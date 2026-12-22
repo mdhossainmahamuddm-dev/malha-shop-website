@@ -188,6 +188,23 @@ input[type=text],input[type=tel],textarea,select{width:100%;padding:12px;border:
  .related{grid-template-columns:1fr 1fr 1fr}
  .floatCart{top:auto;bottom:92px}
 }
+
+.contactCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:34px}
+.contactCard{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px;color:#fff}
+.contactCard svg{width:34px;height:34px;fill:var(--accent);flex:none}
+.contactCard small{display:block;color:#9db6dd;font-weight:700;letter-spacing:.06em;font-size:11.5px}
+.contactCard b{font-size:16px;word-break:break-all}
+footer .cols{grid-template-columns:1.5fr 1fr 1fr}
+.flogo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:#fff;margin-bottom:12px}
+.flogo .mark{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#123a7a,#1b4a94);display:grid;place-items:center;position:relative}
+.flogo .mark::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.waBtn{display:inline-block!important;background:var(--green);color:#fff!important;font-weight:800;padding:11px 22px;border-radius:999px;margin-top:16px!important}
+.socials{display:flex;gap:10px;margin-top:16px}
+.socials a{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);display:grid!important;place-items:center;margin:0!important}
+.socials svg{width:21px;height:21px;fill:#fff}
+.accept b{background:#fff;color:var(--navy);padding:3px 12px;border-radius:6px;margin-left:6px}
+.toTop{position:fixed;right:16px;bottom:16px;z-index:60;width:48px;height:48px;border-radius:50%;background:var(--cta);color:#fff;font-size:22px;font-weight:800;box-shadow:0 6px 20px rgba(11,42,91,.35)}
+@media(max-width:640px){footer .cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -210,12 +227,14 @@ input[type=text],input[type=tel],textarea,select{width:100%;padding:12px;border:
 <span class="badge" id="cartBadge">0</span></button>
 </div>
 <nav class="catbar"><div class="wrap">
+<button onclick="setCat('Accessories')">Accessories</button>
+<button onclick="setCat('Electronics & Gadgets')">Electronics &amp; Gadgets</button>
+<button onclick="setCat('Kitchen')">Kitchen</button>
+<button onclick="setCat('Trimmer')">Trimmer</button>
+<button onclick="setCat('Best Selling Products')">Best Selling Products</button>
+<button onclick="setCat('Baby Item')">Baby Item</button>
 <button onclick="setCat('Fashion')">Fashion</button>
-<button onclick="setCat('Electronics')">Electronics</button>
-<button onclick="setCat('Gadgets')">Gadgets</button>
-<button onclick="setCat('Home & Kitchen')">Home &amp; Kitchen</button>
 <a class="flash" href="#flash">শীতের অফার</a>
-<a href="#products">সব পণ্য</a>
 <a href="https://supplysetu.pages.dev" target="_blank" rel="noopener">Wholesale</a>
 <a href="#faq">জিজ্ঞাসা</a>
 </div></nav>
@@ -303,37 +322,41 @@ input[type=text],input[type=tel],textarea,select{width:100%;padding:12px;border:
 </div></section>
 
 <footer><div class="wrap">
+<div class="contactCards">
+<a class="contactCard" href="tel:+8801780246863"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.22 2.2z"/></svg><span><small>CALL US</small><b>01780-246863</b></span></a>
+<a class="contactCard" href="mailto:malhashop07@gmail.com"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span><small>EMAIL US</small><b>malhashop07@gmail.com</b></span></a>
+<div class="contactCard"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><small>VISIT US</small><b>Dhaka, Bangladesh</b></span></div>
+</div>
 <div class="cols">
 <div>
-<h4>MALHA SHOP</h4>
-<p>Your Everyday Shopping Destination। Fashion, Electronics, Gadgets আর Home &amp; Kitchen — সারা বাংলাদেশে Cash on Delivery।</p>
-<p style="margin-top:12px"><a href="https://www.facebook.com/malhashop07" target="_blank" rel="noopener">Facebook Page: @malhashop07</a></p>
+<div class="flogo"><span class="mark">M</span><span>MALHA SHOP</span></div>
+<p>Your Everyday Shopping Destination। Fashion, Electronics, Gadgets আর Kitchen পণ্য — সারা বাংলাদেশে Cash on Delivery, পণ্য হাতে পেয়ে টাকা দিন।</p>
+<a class="waBtn" href="https://www.facebook.com/malhashop07" target="_blank" rel="noopener">Chat on Messenger</a>
+<div class="socials"><a href="https://www.facebook.com/malhashop07" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a></div>
 </div>
 <div>
-<h4>যোগাযোগ</h4>
-<a href="tel:+8801780246863">হটলাইন: 01780-246863</a>
-<a href="https://wa.me/8801780246863" target="_blank" rel="noopener">WhatsApp-e মেসেজ</a>
-<a href="https://www.facebook.com/malhashop07" target="_blank" rel="noopener">Messenger-e অর্ডার</a>
-<p>ঢাকা, বাংলাদেশ</p>
-</div>
-<div>
-<h4>কোম্পানি</h4>
-<a href="#policy">শর্ত ও নীতিমালা</a>
-<a href="#policy">Privacy Policy</a>
-<a href="#faq">সাধারণ জিজ্ঞাসা</a>
-<a href="#how">অর্ডার করবেন যেভাবে</a>
-</div>
-<div>
-<h4>ক্যাটাগরি</h4>
+<h4>Popular Categories</h4>
+<a href="#products" onclick="setCat('Accessories')">Accessories</a>
+<a href="#products" onclick="setCat('Electronics & Gadgets')">Electronics &amp; Gadgets</a>
+<a href="#products" onclick="setCat('Kitchen')">Kitchen</a>
+<a href="#products" onclick="setCat('Trimmer')">Trimmer</a>
+<a href="#products" onclick="setCat('Best Selling Products')">Best Selling Products</a>
+<a href="#products" onclick="setCat('Baby Item')">Baby Item</a>
 <a href="#products" onclick="setCat('Fashion')">Fashion</a>
-<a href="#products" onclick="setCat('Electronics')">Electronics</a>
-<a href="#products" onclick="setCat('Gadgets')">Gadgets</a>
-<a href="#products" onclick="setCat('Home & Kitchen')">Home &amp; Kitchen</a>
+</div>
+<div>
+<h4>Help and Support</h4>
+<a href="#how">About Us</a>
+<a href="tel:+8801780246863">Contact Us</a>
+<a href="#policy">Privacy Policy</a>
+<a href="#policy">Terms &amp; Conditions</a>
+<a href="#faq">সাধারণ জিজ্ঞাসা</a>
 <a href="https://supplysetu.pages.dev" target="_blank" rel="noopener">Wholesale — SupplySetu</a>
 </div>
 </div>
-<div class="copy"><span>© 2026 MALHA SHOP, Dhaka, Bangladesh. All rights reserved.</span><span>Cash on Delivery সারা বাংলাদেশে</span></div>
+<div class="copy"><span>© 2026 MALHA SHOP. All rights reserved.</span><span class="accept">WE ACCEPT <b>Cash on Delivery</b></span></div>
 </div></footer>
+<button class="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="উপরে যান">↑</button>
 
 <button class="floatCart" onclick="openCart()" aria-label="কার্ট খুলুন">
 <svg viewBox="0 0 24 24"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3 2h3l2.6 12.4A2 2 0 0 0 10.6 16H19a2 2 0 0 0 2-1.6L22.6 6H6"/></svg>
@@ -370,23 +393,26 @@ bulb:"M12 2a7 7 0 0 1 4 12.7V17a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-2.3A7 7 0 0 1 12
 beanie:"M12 3a8 8 0 0 1 8 8v1H4v-1a8 8 0 0 1 8-8zm-9 11h18a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"
 };
 const PRODUCTS=[
-{id:1,name:"Foldable Portable Electric Kettle 600W",bn:"ভাঁজ করা ইলেকট্রিক কেটলি",cat:"Gadgets",price:899,market:950,icon:"kettle",note:"ব্যবহার শেষে ভাঁজ করে রাখা যায়, জায়গা লাগে কম। হোস্টেল, অফিস, রাতে চা ও বেবি ফুডের জন্য।",grad:"linear-gradient(135deg,#C2410C,#F97316)",tag:"সেরা পণ্য"},
-{id:2,name:"Microplush Electric Heating Pad 30×59cm",bn:"ইলেকট্রিক হিটিং প্যাড",cat:"Electronics",price:1390,market:1473,icon:"pad",note:"কোমর ও পিঠের আরামের জন্য। বয়স্ক বাবা-মায়ের জন্য উপযোগী। এটি কম্বল নয়, সাইজ 30×59cm।",grad:"linear-gradient(135deg,#0B2A5B,#1b4a94)",tag:"সেরা পণ্য"},
+{id:1,name:"Foldable Portable Electric Kettle 600W",bn:"ভাঁজ করা ইলেকট্রিক কেটলি",cat:"Kitchen",price:899,market:950,icon:"kettle",note:"ব্যবহার শেষে ভাঁজ করে রাখা যায়, জায়গা লাগে কম। হোস্টেল, অফিস, রাতে চা ও বেবি ফুডের জন্য।",grad:"linear-gradient(135deg,#C2410C,#F97316)",tag:"সেরা পণ্য"},
+{id:2,name:"Microplush Electric Heating Pad 30×59cm",bn:"ইলেকট্রিক হিটিং প্যাড",cat:"Electronics & Gadgets",price:1390,market:1473,icon:"pad",note:"কোমর ও পিঠের আরামের জন্য। বয়স্ক বাবা-মায়ের জন্য উপযোগী। এটি কম্বল নয়, সাইজ 30×59cm।",grad:"linear-gradient(135deg,#0B2A5B,#1b4a94)",tag:"সেরা পণ্য"},
 {id:3,name:"Full Face Cover Winter Mask 3-in-1",bn:"ফুল ফেস শীতের মাস্ক",cat:"Fashion",price:349,market:390,icon:"mask",note:"হুড + মাস্ক + নেক ওয়ার্মার একসাথে, পোলার ফ্লিস। মাফলারসহ বান্ডল ৳549। বাইক ও যাতায়াতের জন্য।",grad:"linear-gradient(135deg,#123a7a,#0E7A3E)",tag:"সেরা পণ্য"},
-{id:4,name:"King Size Winter Comforter 84×92 inch",bn:"কিং সাইজ শীতের কমফোর্টার",cat:"Home & Kitchen",price:1599,market:1680,icon:"comforter",note:"বড় সাইজের পলি-ফাইবার কমফোর্টার, শীতে উষ্ণ ঘুমের জন্য।",grad:"linear-gradient(135deg,#5b2a86,#8b46c7)"},
-{id:5,name:"Electric Shoe & Socks Dryer",bn:"ইলেকট্রিক জুতা শুকানোর মেশিন",cat:"Gadgets",price:1090,market:1155,icon:"shoe",note:"ভাঁজ করা যায়, টাইমারসহ। ভেজা জুতা ও মোজা শুকাতে সাহায্য করে।",grad:"linear-gradient(135deg,#0e7490,#22a7c6)"},
-{id:6,name:"Flame Mini Humidifier 180ml USB-C",bn:"ফ্লেম মিনি হিউমিডিফায়ার",cat:"Gadgets",price:1290,market:1500,icon:"humidifier",note:"ডেস্ক ও বেডসাইডের জন্য ছোট হিউমিডিফায়ার, আগুনের শিখার মতো আলোর ইফেক্ট।",grad:"linear-gradient(135deg,#9a3412,#ea580c)"},
-{id:7,name:"360° Rotating Metal Spice Rack",bn:"ঘূর্ণায়মান মসলা র‍্যাক",cat:"Home & Kitchen",price:990,market:1250,icon:"rack",note:"মেটাল লেজি সুসান র‍্যাক — রান্নাঘরের মসলা গুছিয়ে রাখুন, ঘুরিয়ে সহজে নিন।",grad:"linear-gradient(135deg,#3f6212,#65a30d)"},
+{id:4,name:"King Size Winter Comforter 84×92 inch",bn:"কিং সাইজ শীতের কমফোর্টার",cat:"Fashion",price:1599,market:1680,icon:"comforter",note:"বড় সাইজের পলি-ফাইবার কমফোর্টার, শীতে উষ্ণ ঘুমের জন্য।",grad:"linear-gradient(135deg,#5b2a86,#8b46c7)"},
+{id:5,name:"Electric Shoe & Socks Dryer",bn:"ইলেকট্রিক জুতা শুকানোর মেশিন",cat:"Kitchen",price:1090,market:1155,icon:"shoe",note:"ভাঁজ করা যায়, টাইমারসহ। ভেজা জুতা ও মোজা শুকাতে সাহায্য করে।",grad:"linear-gradient(135deg,#0e7490,#22a7c6)"},
+{id:6,name:"Flame Mini Humidifier 180ml USB-C",bn:"ফ্লেম মিনি হিউমিডিফায়ার",cat:"Kitchen",price:1290,market:1500,icon:"humidifier",note:"ডেস্ক ও বেডসাইডের জন্য ছোট হিউমিডিফায়ার, আগুনের শিখার মতো আলোর ইফেক্ট।",grad:"linear-gradient(135deg,#9a3412,#ea580c)"},
+{id:7,name:"360° Rotating Metal Spice Rack",bn:"ঘূর্ণায়মান মসলা র‍্যাক",cat:"Kitchen",price:990,market:1250,icon:"rack",note:"মেটাল লেজি সুসান র‍্যাক — রান্নাঘরের মসলা গুছিয়ে রাখুন, ঘুরিয়ে সহজে নিন।",grad:"linear-gradient(135deg,#3f6212,#65a30d)"},
 {id:8,name:"Black Muffler for Men 6 ft",bn:"কালো মাফলার ৬ ফুট",cat:"Fashion",price:249,market:269,icon:"muffler",note:"শীতে গলা ঢাকার জন্য লম্বা মাফলার। ২টি একসাথে ৳449।",grad:"linear-gradient(135deg,#1f2937,#4b5563)"},
-{id:9,name:"Walton 18W Emergency AC/DC Bulb",bn:"ওয়ালটন ইমার্জেন্সি বাল্ব",cat:"Electronics",price:699,market:770,icon:"bulb",note:"বিদ্যুৎ গেলেও জ্বলে। ২টি একসাথে ৳1,299। হোল্ডারের ধরন অর্ডারের সময় নিশ্চিত করা হবে।",grad:"linear-gradient(135deg,#a16207,#eab308)"},
+{id:9,name:"Walton 18W Emergency AC/DC Bulb",bn:"ওয়ালটন ইমার্জেন্সি বাল্ব",cat:"Electronics & Gadgets",price:699,market:770,icon:"bulb",note:"বিদ্যুৎ গেলেও জ্বলে। ২টি একসাথে ৳1,299। হোল্ডারের ধরন অর্ডারের সময় নিশ্চিত করা হবে।",grad:"linear-gradient(135deg,#a16207,#eab308)"},
 {id:10,name:"Sherpa Earflap Beanie Cap Free Size",bn:"শেরপা কানঢাকা টুপি",cat:"Fashion",price:649,market:1050,icon:"beanie",note:"ভেতরে শেরপা আস্তর, কান ঢাকা থাকে। ফ্রি সাইজ, শীতে মাথা উষ্ণ রাখে।",grad:"linear-gradient(135deg,#7c2d12,#b45309)"}
 ];
-const CATS=["সব","Fashion","Electronics","Gadgets","Home & Kitchen"];
+const CATS=["সব","Accessories","Electronics & Gadgets","Kitchen","Trimmer","Best Selling Products","Baby Item","Fashion"];
 const CATINFO={
-"Fashion":{bn:"পোশাক ও শীতের আইটেম",path:"M9 3L4 7l3 3v11h10V10l3-3-5-4a3 3 0 0 1-6 0z"},
-"Electronics":{bn:"ইলেকট্রনিক পণ্য",path:"M13 2L4 14h6l-1 8 9-12h-6l1-8z"},
-"Gadgets":{bn:"স্মার্ট গ্যাজেট",path:"M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm5 17a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"},
-"Home & Kitchen":{bn:"ঘর ও রান্নাঘর",path:"M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3l9-8z"}};
+"Accessories":{bn:"এক্সেসরিজ — পণ্য আসছে",path:"M12 2a5 5 0 0 1 5 5c0 2-1 3.4-2.4 4.3L17 20H7l2.4-8.7C8 10.4 7 9 7 7a5 5 0 0 1 5-5z"},
+"Electronics & Gadgets":{bn:"ইলেকট্রনিক্স ও গ্যাজেট",path:"M13 2L4 14h6l-1 8 9-12h-6l1-8z"},
+"Kitchen":{bn:"রান্নাঘরের পণ্য",path:"M7 2v8H5V2H3v8a2 2 0 0 0 2 2v10h2V12a2 2 0 0 0 2-2V2H7zm9 0c-1.7 0-3 2.2-3 5 0 2.3.9 4 2 4.6V22h2V2h-1z"},
+"Trimmer":{bn:"ট্রিমার — পণ্য আসছে",path:"M9 2h6v6H9V2zm-1 8h8l1 12H7L8 10zm4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"},
+"Best Selling Products":{bn:"সবচেয়ে বেশি বিক্রিত",path:"M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"},
+"Baby Item":{bn:"বেবি আইটেম — পণ্য আসছে",path:"M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm-7 18a7 7 0 0 1 14 0v1H5v-1z"},
+"Fashion":{bn:"পোশাক ও শীতের আইটেম",path:"M9 3L4 7l3 3v11h10V10l3-3-5-4a3 3 0 0 1-6 0z"}};
 const DISTRICTS=["ঢাকা","চট্টগ্রাম","খুলনা","রাজশাহী","বরিশাল","সিলেট","রংপুর","ময়মনসিংহ","কুমিল্লা","নারায়ণগঞ্জ","গাজীপুর","টাঙ্গাইল","যশোর","কুষ্টিয়া","বগুড়া","দিনাজপুর","পটুয়াখালী","বরগুনা","পিরোজপুর","অন্যান্য"];
 let activeCat="সব",query="",cart={},modalQty=1,modalId=null;
 const fmt=n=>"৳"+n.toLocaleString("en-IN");
@@ -423,9 +449,9 @@ function renderCats(){
 function setCat(c){activeCat=c;renderCats();renderGrid();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
 function doSearch(e){e.preventDefault();query=$("searchInput").value.trim().toLowerCase();renderGrid();document.getElementById("products").scrollIntoView({behavior:"smooth"});return false}
 function renderGrid(){
- const list=PRODUCTS.filter(p=>(activeCat==="সব"||p.cat===activeCat)&&(!query||(p.name+" "+p.bn+" "+p.cat).toLowerCase().includes(query)));
+ const list=PRODUCTS.filter(p=>(activeCat==="সব"||(activeCat==="Best Selling Products"?p.id<=3:p.cat===activeCat))&&(!query||(p.name+" "+p.bn+" "+p.cat).toLowerCase().includes(query)));
  $("grid").innerHTML=list.length?list.map(cardHTML).join(""):
- `<div class="empty">কোনো পণ্য পাওয়া যায়নি। অন্য নামে খুঁজুন অথবা কল করুন 01780-246863।</div>`;
+ `<div class="empty"><b style="color:var(--navy);font-size:17px">এই ক্যাটাগরিতে পণ্য আসছে</b><br>নতুন পণ্য যোগ হলে এখানেই দেখতে পাবেন। ততদিন অন্য ক্যাটাগরি দেখুন অথবা কল করুন 01780-246863।</div>`;
 }
 function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2300)}
 function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0)}
