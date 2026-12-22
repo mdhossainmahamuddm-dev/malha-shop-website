@@ -161,11 +161,13 @@ input[type=text],input[type=tel],textarea,select{width:100%;padding:12px;border:
 .floatCart svg{width:24px;height:24px;fill:#fff}
 .floatCart b{display:block;font-size:13px}
 .floatCart span{font-size:12px;color:#ffd9b8;font-weight:700}
-.floatCall{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:10px}
-.floatCall a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 20px rgba(11,42,91,.35)}
-.floatCall svg{width:27px;height:27px;fill:#fff}
-.floatCall .wa{background:#25D366}
-.floatCall .call{background:var(--cta)}
+.floatCall{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;align-items:center;gap:10px}
+.floatCall a,.floatCall .toggleBtn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 20px rgba(11,42,91,.35);flex:none}
+.floatCall svg{width:26px;height:26px;fill:#fff}
+.floatCall .msg{background:#1877F2}
+.floatCall .call{background:var(--green)}
+.floatCall .toggleBtn{background:var(--navy);color:#fff;font-size:20px;font-weight:800}
+.floatCall.closed a{display:none}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 22px;border-radius:999px;font-weight:700;display:none;z-index:90;max-width:92vw;text-align:center}
 @media(max-width:820px){
  .hero .wrap{grid-template-columns:1fr}
@@ -186,7 +188,10 @@ input[type=text],input[type=tel],textarea,select{width:100%;padding:12px;border:
  .abtn{padding:10px 4px;font-size:13px}
  section{padding:28px 0}h2{font-size:22px}
  .related{grid-template-columns:1fr 1fr 1fr}
- .floatCart{top:auto;bottom:92px}
+ .floatCart{top:38%;bottom:auto;min-width:56px;padding:10px 7px}
+ .floatCall{left:10px;bottom:12px}
+ .floatCall a,.floatCall .toggleBtn{width:46px;height:46px}
+ .toTop{right:10px;bottom:12px;width:44px;height:44px}
 }
 
 .contactCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:34px}
@@ -205,6 +210,31 @@ footer .cols{grid-template-columns:1.5fr 1fr 1fr}
 .accept b{background:#fff;color:var(--navy);padding:3px 12px;border-radius:6px;margin-left:6px}
 .toTop{position:fixed;right:16px;bottom:16px;z-index:60;width:48px;height:48px;border-radius:50%;background:var(--cta);color:#fff;font-size:22px;font-weight:800;box-shadow:0 6px 20px rgba(11,42,91,.35)}
 @media(max-width:640px){footer .cols{grid-template-columns:1fr}}
+
+.shopLayout{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start}
+.sidebar{display:grid;gap:14px}
+.fbox{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px}
+.fbox h3{font-size:16px;color:var(--navy);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.fbox h3::after{content:"";display:block;width:34px;height:3px;background:var(--cta);border-radius:3px;margin-top:6px}
+.fbox .fhead{cursor:pointer}
+.fbox .fhead .chev{float:right;color:var(--muted);font-weight:800}
+.fbody{margin-top:12px;display:grid;gap:9px}
+.fbox.collapsed .fbody{display:none}
+.frow{display:flex;align-items:center;gap:9px;font-size:14.5px;cursor:pointer}
+.frow input{width:17px;height:17px;accent-color:var(--navy)}
+.frow .cnt{margin-left:auto;background:var(--soft);color:var(--navy);font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.frow.disabled{color:var(--muted);cursor:not-allowed}
+.swatches{display:flex;gap:9px;flex-wrap:wrap}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);cursor:pointer;padding:0}
+.swatch.active{outline:3px solid var(--accent);outline-offset:2px}
+.filterToggle{display:none;margin-bottom:14px;background:var(--navy);color:#fff;font-weight:800;padding:11px 20px;border-radius:999px}
+.clearFilters{margin-top:4px;color:var(--cta);font-weight:800;font-size:14px;text-align:left}
+@media(max-width:820px){
+ .shopLayout{grid-template-columns:1fr}
+ .sidebar{display:none}
+ .sidebar.open{display:grid}
+ .filterToggle{display:inline-block}
+}
 </style>
 </head>
 <body>
@@ -230,13 +260,8 @@ footer .cols{grid-template-columns:1.5fr 1fr 1fr}
 <button onclick="setCat('Accessories')">Accessories</button>
 <button onclick="setCat('Electronics & Gadgets')">Electronics &amp; Gadgets</button>
 <button onclick="setCat('Kitchen')">Kitchen</button>
-<button onclick="setCat('Trimmer')">Trimmer</button>
-<button onclick="setCat('Best Selling Products')">Best Selling Products</button>
 <button onclick="setCat('Baby Item')">Baby Item</button>
 <button onclick="setCat('Fashion')">Fashion</button>
-<a class="flash" href="#flash">শীতের অফার</a>
-<a href="https://supplysetu.pages.dev" target="_blank" rel="noopener">Wholesale</a>
-<a href="#faq">জিজ্ঞাসা</a>
 </div></nav>
 </header>
 
@@ -271,7 +296,28 @@ footer .cols{grid-template-columns:1.5fr 1fr 1fr}
 <div class="sechead"><h2>আপনার জন্য পণ্য</h2></div>
 <p class="sub">দাম সব টাকায় (BDT)। পাশের কাটা দাম বাজারের দাম। অর্ডারের আগে ফোনে নিশ্চিত করা হবে।</p>
 <div class="chips" id="chips"></div>
+<button class="filterToggle" onclick="document.getElementById('sidebar').classList.toggle('open')">ফিল্টার দেখুন / লুকান</button>
+<div class="shopLayout">
+<aside class="sidebar" id="sidebar">
+<div class="fbox"><div class="fhead" onclick="this.parentElement.classList.toggle('collapsed')"><span class="chev">−</span><h3>Availability</h3></div>
+<div class="fbody">
+<label class="frow"><input type="checkbox" id="fInStock" checked onchange="renderGrid()"> In stock <span class="cnt" id="cntInStock"></span></label>
+<label class="frow disabled"><input type="checkbox" disabled> Out of stock <span class="cnt">0</span></label>
+<p style="font-size:12.5px;color:var(--muted)">তালিকার সব পণ্যই অর্ডার করা যাবে, ফোনে নিশ্চিত করা হবে।</p>
+</div></div>
+<div class="fbox"><div class="fhead" onclick="this.parentElement.classList.toggle('collapsed')"><span class="chev">−</span><h3>Brands</h3></div>
+<div class="fbody">
+<label class="frow"><input type="checkbox" id="fBrand" checked onchange="renderGrid()"> MALHA SHOP <span class="cnt" id="cntBrand"></span></label>
+</div></div>
+<div class="fbox"><div class="fhead" onclick="this.parentElement.classList.toggle('collapsed')"><span class="chev">−</span><h3>Color</h3></div>
+<div class="fbody"><div class="swatches" id="swatches"></div>
+<p style="font-size:12.5px;color:var(--muted)" id="colorLabel">রঙ বেছে নিন</p></div></div>
+<div class="fbox"><div class="fhead" onclick="this.parentElement.classList.toggle('collapsed')"><span class="chev">−</span><h3>Size</h3></div>
+<div class="fbody" id="sizeFilters"></div></div>
+<button class="clearFilters" onclick="clearFilters()">সব ফিল্টার মুছুন</button>
+</aside>
 <div class="grid" id="grid"></div>
+</div>
 </div></section>
 
 <section class="soft" id="how"><div class="wrap">
@@ -339,8 +385,6 @@ footer .cols{grid-template-columns:1.5fr 1fr 1fr}
 <a href="#products" onclick="setCat('Accessories')">Accessories</a>
 <a href="#products" onclick="setCat('Electronics & Gadgets')">Electronics &amp; Gadgets</a>
 <a href="#products" onclick="setCat('Kitchen')">Kitchen</a>
-<a href="#products" onclick="setCat('Trimmer')">Trimmer</a>
-<a href="#products" onclick="setCat('Best Selling Products')">Best Selling Products</a>
 <a href="#products" onclick="setCat('Baby Item')">Baby Item</a>
 <a href="#products" onclick="setCat('Fashion')">Fashion</a>
 </div>
@@ -363,11 +407,12 @@ footer .cols{grid-template-columns:1.5fr 1fr 1fr}
 <b id="floatCount">0টি পণ্য</b><span id="floatTotal">৳0</span>
 </button>
 
-<div class="floatCall">
-<a class="wa" href="https://wa.me/8801780246863" target="_blank" rel="noopener" aria-label="WhatsApp">
-<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a>
-<a class="call" href="tel:+8801780246863" aria-label="কল করুন">
+<div class="floatCall" id="floatCall">
+<a class="msg" href="https://www.facebook.com/malhashop07" target="_blank" rel="noopener" aria-label="Messenger-e মেসেজ পাঠান" title="Messenger">
+<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-10 10c0 3.2 1.5 6 3.9 7.9L5 22l2.3-1.2A10 10 0 1 0 12 2zm1.1 13.5l-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg></a>
+<a class="call" href="tel:+8801780246863" aria-label="কল করুন" title="কল করুন">
 <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.22 2.2z"/></svg></a>
+<button class="toggleBtn" id="floatToggle" onclick="toggleFloat()" aria-label="যোগাযোগ বাটন বন্ধ/খুলুন">×</button>
 </div>
 
 <div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
@@ -393,28 +438,28 @@ bulb:"M12 2a7 7 0 0 1 4 12.7V17a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-2.3A7 7 0 0 1 12
 beanie:"M12 3a8 8 0 0 1 8 8v1H4v-1a8 8 0 0 1 8-8zm-9 11h18a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"
 };
 const PRODUCTS=[
-{id:1,name:"Foldable Portable Electric Kettle 600W",bn:"ভাঁজ করা ইলেকট্রিক কেটলি",cat:"Kitchen",price:899,market:950,icon:"kettle",note:"ব্যবহার শেষে ভাঁজ করে রাখা যায়, জায়গা লাগে কম। হোস্টেল, অফিস, রাতে চা ও বেবি ফুডের জন্য।",grad:"linear-gradient(135deg,#C2410C,#F97316)",tag:"সেরা পণ্য"},
-{id:2,name:"Microplush Electric Heating Pad 30×59cm",bn:"ইলেকট্রিক হিটিং প্যাড",cat:"Electronics & Gadgets",price:1390,market:1473,icon:"pad",note:"কোমর ও পিঠের আরামের জন্য। বয়স্ক বাবা-মায়ের জন্য উপযোগী। এটি কম্বল নয়, সাইজ 30×59cm।",grad:"linear-gradient(135deg,#0B2A5B,#1b4a94)",tag:"সেরা পণ্য"},
-{id:3,name:"Full Face Cover Winter Mask 3-in-1",bn:"ফুল ফেস শীতের মাস্ক",cat:"Fashion",price:349,market:390,icon:"mask",note:"হুড + মাস্ক + নেক ওয়ার্মার একসাথে, পোলার ফ্লিস। মাফলারসহ বান্ডল ৳549। বাইক ও যাতায়াতের জন্য।",grad:"linear-gradient(135deg,#123a7a,#0E7A3E)",tag:"সেরা পণ্য"},
-{id:4,name:"King Size Winter Comforter 84×92 inch",bn:"কিং সাইজ শীতের কমফোর্টার",cat:"Fashion",price:1599,market:1680,icon:"comforter",note:"বড় সাইজের পলি-ফাইবার কমফোর্টার, শীতে উষ্ণ ঘুমের জন্য।",grad:"linear-gradient(135deg,#5b2a86,#8b46c7)"},
-{id:5,name:"Electric Shoe & Socks Dryer",bn:"ইলেকট্রিক জুতা শুকানোর মেশিন",cat:"Kitchen",price:1090,market:1155,icon:"shoe",note:"ভাঁজ করা যায়, টাইমারসহ। ভেজা জুতা ও মোজা শুকাতে সাহায্য করে।",grad:"linear-gradient(135deg,#0e7490,#22a7c6)"},
-{id:6,name:"Flame Mini Humidifier 180ml USB-C",bn:"ফ্লেম মিনি হিউমিডিফায়ার",cat:"Kitchen",price:1290,market:1500,icon:"humidifier",note:"ডেস্ক ও বেডসাইডের জন্য ছোট হিউমিডিফায়ার, আগুনের শিখার মতো আলোর ইফেক্ট।",grad:"linear-gradient(135deg,#9a3412,#ea580c)"},
-{id:7,name:"360° Rotating Metal Spice Rack",bn:"ঘূর্ণায়মান মসলা র‍্যাক",cat:"Kitchen",price:990,market:1250,icon:"rack",note:"মেটাল লেজি সুসান র‍্যাক — রান্নাঘরের মসলা গুছিয়ে রাখুন, ঘুরিয়ে সহজে নিন।",grad:"linear-gradient(135deg,#3f6212,#65a30d)"},
-{id:8,name:"Black Muffler for Men 6 ft",bn:"কালো মাফলার ৬ ফুট",cat:"Fashion",price:249,market:269,icon:"muffler",note:"শীতে গলা ঢাকার জন্য লম্বা মাফলার। ২টি একসাথে ৳449।",grad:"linear-gradient(135deg,#1f2937,#4b5563)"},
-{id:9,name:"Walton 18W Emergency AC/DC Bulb",bn:"ওয়ালটন ইমার্জেন্সি বাল্ব",cat:"Electronics & Gadgets",price:699,market:770,icon:"bulb",note:"বিদ্যুৎ গেলেও জ্বলে। ২টি একসাথে ৳1,299। হোল্ডারের ধরন অর্ডারের সময় নিশ্চিত করা হবে।",grad:"linear-gradient(135deg,#a16207,#eab308)"},
-{id:10,name:"Sherpa Earflap Beanie Cap Free Size",bn:"শেরপা কানঢাকা টুপি",cat:"Fashion",price:649,market:1050,icon:"beanie",note:"ভেতরে শেরপা আস্তর, কান ঢাকা থাকে। ফ্রি সাইজ, শীতে মাথা উষ্ণ রাখে।",grad:"linear-gradient(135deg,#7c2d12,#b45309)"}
+{id:1,name:"Foldable Portable Electric Kettle 600W",bn:"ভাঁজ করা ইলেকট্রিক কেটলি",cat:"Kitchen",price:899,market:950,icon:"kettle",note:"ব্যবহার শেষে ভাঁজ করে রাখা যায়, জায়গা লাগে কম। হোস্টেল, অফিস, রাতে চা ও বেবি ফুডের জন্য।",color:"white",size:"Standard",grad:"linear-gradient(135deg,#C2410C,#F97316)",tag:"সেরা পণ্য"},
+{id:2,name:"Microplush Electric Heating Pad 30×59cm",bn:"ইলেকট্রিক হিটিং প্যাড",cat:"Electronics & Gadgets",price:1390,market:1473,icon:"pad",note:"কোমর ও পিঠের আরামের জন্য। বয়স্ক বাবা-মায়ের জন্য উপযোগী। এটি কম্বল নয়, সাইজ 30×59cm।",color:"grey",size:"Standard",grad:"linear-gradient(135deg,#0B2A5B,#1b4a94)",tag:"সেরা পণ্য"},
+{id:3,name:"Full Face Cover Winter Mask 3-in-1",bn:"ফুল ফেস শীতের মাস্ক",cat:"Fashion",price:349,market:390,icon:"mask",note:"হুড + মাস্ক + নেক ওয়ার্মার একসাথে, পোলার ফ্লিস। মাফলারসহ বান্ডল ৳549। বাইক ও যাতায়াতের জন্য।",color:"black",size:"Free size",grad:"linear-gradient(135deg,#123a7a,#0E7A3E)",tag:"সেরা পণ্য"},
+{id:4,name:"King Size Winter Comforter 84×92 inch",bn:"কিং সাইজ শীতের কমফোর্টার",cat:"Fashion",price:1599,market:1680,icon:"comforter",note:"বড় সাইজের পলি-ফাইবার কমফোর্টার, শীতে উষ্ণ ঘুমের জন্য।",color:"pink",size:"Standard",grad:"linear-gradient(135deg,#5b2a86,#8b46c7)"},
+{id:5,name:"Electric Shoe & Socks Dryer",bn:"ইলেকট্রিক জুতা শুকানোর মেশিন",cat:"Kitchen",price:1090,market:1155,icon:"shoe",note:"ভাঁজ করা যায়, টাইমারসহ। ভেজা জুতা ও মোজা শুকাতে সাহায্য করে।",color:"white",size:"Standard",grad:"linear-gradient(135deg,#0e7490,#22a7c6)"},
+{id:6,name:"Flame Mini Humidifier 180ml USB-C",bn:"ফ্লেম মিনি হিউমিডিফায়ার",cat:"Kitchen",price:1290,market:1500,icon:"humidifier",note:"ডেস্ক ও বেডসাইডের জন্য ছোট হিউমিডিফায়ার, আগুনের শিখার মতো আলোর ইফেক্ট।",color:"red",size:"Standard",grad:"linear-gradient(135deg,#9a3412,#ea580c)"},
+{id:7,name:"360° Rotating Metal Spice Rack",bn:"ঘূর্ণায়মান মসলা র‍্যাক",cat:"Kitchen",price:990,market:1250,icon:"rack",note:"মেটাল লেজি সুসান র‍্যাক — রান্নাঘরের মসলা গুছিয়ে রাখুন, ঘুরিয়ে সহজে নিন।",color:"grey",size:"Standard",grad:"linear-gradient(135deg,#3f6212,#65a30d)"},
+{id:8,name:"Black Muffler for Men 6 ft",bn:"কালো মাফলার ৬ ফুট",cat:"Fashion",price:249,market:269,icon:"muffler",note:"শীতে গলা ঢাকার জন্য লম্বা মাফলার। ২টি একসাথে ৳449।",color:"black",size:"Free size",grad:"linear-gradient(135deg,#1f2937,#4b5563)"},
+{id:9,name:"Walton 18W Emergency AC/DC Bulb",bn:"ওয়ালটন ইমার্জেন্সি বাল্ব",cat:"Electronics & Gadgets",price:699,market:770,icon:"bulb",note:"বিদ্যুৎ গেলেও জ্বলে। ২টি একসাথে ৳1,299। হোল্ডারের ধরন অর্ডারের সময় নিশ্চিত করা হবে।",color:"yellow",size:"Standard",grad:"linear-gradient(135deg,#a16207,#eab308)"},
+{id:10,name:"Sherpa Earflap Beanie Cap Free Size",bn:"শেরপা কানঢাকা টুপি",cat:"Fashion",price:649,market:1050,icon:"beanie",note:"ভেতরে শেরপা আস্তর, কান ঢাকা থাকে। ফ্রি সাইজ, শীতে মাথা উষ্ণ রাখে।",color:"purple",size:"Free size",grad:"linear-gradient(135deg,#7c2d12,#b45309)"}
 ];
-const CATS=["সব","Accessories","Electronics & Gadgets","Kitchen","Trimmer","Best Selling Products","Baby Item","Fashion"];
+const CATS=["সব","Accessories","Electronics & Gadgets","Kitchen","Baby Item","Fashion"];
 const CATINFO={
 "Accessories":{bn:"এক্সেসরিজ — পণ্য আসছে",path:"M12 2a5 5 0 0 1 5 5c0 2-1 3.4-2.4 4.3L17 20H7l2.4-8.7C8 10.4 7 9 7 7a5 5 0 0 1 5-5z"},
 "Electronics & Gadgets":{bn:"ইলেকট্রনিক্স ও গ্যাজেট",path:"M13 2L4 14h6l-1 8 9-12h-6l1-8z"},
 "Kitchen":{bn:"রান্নাঘরের পণ্য",path:"M7 2v8H5V2H3v8a2 2 0 0 0 2 2v10h2V12a2 2 0 0 0 2-2V2H7zm9 0c-1.7 0-3 2.2-3 5 0 2.3.9 4 2 4.6V22h2V2h-1z"},
-"Trimmer":{bn:"ট্রিমার — পণ্য আসছে",path:"M9 2h6v6H9V2zm-1 8h8l1 12H7L8 10zm4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"},
-"Best Selling Products":{bn:"সবচেয়ে বেশি বিক্রিত",path:"M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"},
 "Baby Item":{bn:"বেবি আইটেম — পণ্য আসছে",path:"M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm-7 18a7 7 0 0 1 14 0v1H5v-1z"},
 "Fashion":{bn:"পোশাক ও শীতের আইটেম",path:"M9 3L4 7l3 3v11h10V10l3-3-5-4a3 3 0 0 1-6 0z"}};
 const DISTRICTS=["ঢাকা","চট্টগ্রাম","খুলনা","রাজশাহী","বরিশাল","সিলেট","রংপুর","ময়মনসিংহ","কুমিল্লা","নারায়ণগঞ্জ","গাজীপুর","টাঙ্গাইল","যশোর","কুষ্টিয়া","বগুড়া","দিনাজপুর","পটুয়াখালী","বরগুনা","পিরোজপুর","অন্যান্য"];
-let activeCat="সব",query="",cart={},modalQty=1,modalId=null;
+let activeCat="সব",query="",cart={},modalQty=1,modalId=null,activeColor="",activeSizes=new Set();
+const COLORS=[["black","#111","কালো"],["red","#e11d48","লাল"],["pink","#f9a8d4","গোলাপি"],["purple","#7c3aed","বেগুনি"],["white","#fff","সাদা"],["yellow","#facc15","হলুদ"],["grey","#9ca3af","ধূসর"]];
+const SIZES=["Free size","Standard"];
 const fmt=n=>"৳"+n.toLocaleString("en-IN");
 const $=id=>document.getElementById(id);
 const off=p=>Math.round((p.market-p.price)/p.market*100);
@@ -448,10 +493,43 @@ function renderCats(){
 }
 function setCat(c){activeCat=c;renderCats();renderGrid();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
 function doSearch(e){e.preventDefault();query=$("searchInput").value.trim().toLowerCase();renderGrid();document.getElementById("products").scrollIntoView({behavior:"smooth"});return false}
+function renderFilters(){
+ $("cntInStock").textContent=PRODUCTS.length;
+ $("cntBrand").textContent=PRODUCTS.length;
+ $("swatches").innerHTML=COLORS.map(([key,hex,bn])=>{
+  const n=PRODUCTS.filter(p=>p.color===key).length;
+  return `<button class="swatch ${activeColor===key?'active':''}" style="background:${hex}" title="${bn} (${n})" aria-label="${bn}" onclick="setColor('${key}')"></button>`}).join("");
+ const cur=COLORS.find(c=>c[0]===activeColor);
+ $("colorLabel").textContent=cur?("রঙ: "+cur[2]+" — আবার চাপলে মুছে যাবে"):"রঙ বেছে নিন";
+ $("sizeFilters").innerHTML=SIZES.map(z=>{
+  const n=PRODUCTS.filter(p=>p.size===z).length;
+  return `<label class="frow"><input type="checkbox" ${activeSizes.has(z)?"checked":""} onchange="toggleSize('${z}')"> ${z} <span class="cnt">${n}</span></label>`}).join("");
+}
+function setColor(c){activeColor=(activeColor===c?"":c);renderFilters();renderGrid()}
+function toggleSize(z){activeSizes.has(z)?activeSizes.delete(z):activeSizes.add(z);renderFilters();renderGrid()}
+function clearFilters(){
+ activeColor="";activeSizes.clear();query="";$("searchInput").value="";
+ $("fInStock").checked=true;$("fBrand").checked=true;activeCat="সব";
+ renderCats();renderFilters();renderGrid();
+}
+function toggleFloat(){
+ const box=$("floatCall");box.classList.toggle("closed");
+ $("floatToggle").textContent=box.classList.contains("closed")?"+":"×";
+}
 function renderGrid(){
- const list=PRODUCTS.filter(p=>(activeCat==="সব"||(activeCat==="Best Selling Products"?p.id<=3:p.cat===activeCat))&&(!query||(p.name+" "+p.bn+" "+p.cat).toLowerCase().includes(query)));
- $("grid").innerHTML=list.length?list.map(cardHTML).join(""):
- `<div class="empty"><b style="color:var(--navy);font-size:17px">এই ক্যাটাগরিতে পণ্য আসছে</b><br>নতুন পণ্য যোগ হলে এখানেই দেখতে পাবেন। ততদিন অন্য ক্যাটাগরি দেখুন অথবা কল করুন 01780-246863।</div>`;
+ const inStock=$("fInStock")?$("fInStock").checked:true;
+ const brand=$("fBrand")?$("fBrand").checked:true;
+ const list=PRODUCTS.filter(p=>
+  (activeCat==="সব"||p.cat===activeCat)&&
+  inStock&&brand&&
+  (!activeColor||p.color===activeColor)&&
+  (!activeSizes.size||activeSizes.has(p.size))&&
+  (!query||(p.name+" "+p.bn+" "+p.cat).toLowerCase().includes(query)));
+ if(list.length){$("grid").innerHTML=list.map(cardHTML).join("");return}
+ const comingSoon=(activeCat==="Accessories"||activeCat==="Baby Item")&&!query&&!activeColor&&!activeSizes.size&&inStock&&brand;
+ $("grid").innerHTML=comingSoon?
+ `<div class="empty"><b style="color:var(--navy);font-size:17px">এই ক্যাটাগরিতে পণ্য আসছে</b><br>নতুন পণ্য যোগ হলে এখানেই দেখতে পাবেন। ততদিন অন্য ক্যাটাগরি দেখুন অথবা কল করুন 01780-246863।</div>`:
+ `<div class="empty"><b style="color:var(--navy);font-size:17px">কোনো পণ্য পাওয়া যায়নি</b><br>ফিল্টার বদলে দেখুন।<br><button class="clearFilters" onclick="clearFilters()">সব ফিল্টার মুছুন</button></div>`;
 }
 function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2300)}
 function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0)}
@@ -587,10 +665,9 @@ function placeOrder(){
  const box=$("orderMsg");box.textContent=msg;box.style.display="block";
  $("orderActions").innerHTML=`
  <button class="bigbtn" onclick="copyOrder()">অর্ডার মেসেজ কপি করুন</button>
- <a class="greenbtn" href="https://wa.me/8801780246863?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp-e অর্ডার পাঠান</a>
  <a class="greenbtn" style="background:#1877F2" href="https://www.facebook.com/malhashop07" target="_blank" rel="noopener">Facebook Page-e মেসেজ পাঠান</a>
  <a class="navybtn" href="tel:+8801780246863">কল করে নিশ্চিত করুন: 01780-246863</a>
- <p style="color:var(--muted);font-size:14px;margin-top:10px">WhatsApp/Facebook-e মেসেজ পাঠান অথবা কল করুন। আমরা ফোনে অর্ডার নিশ্চিত করলেই ডেলিভারি পাঠানো হবে।</p>`;
+ <p style="color:var(--muted);font-size:14px;margin-top:10px">কপি করা মেসেজটি Facebook Page-e পাঠান অথবা কল করুন। আমরা ফোনে অর্ডার নিশ্চিত করলেই ডেলিভারি পাঠানো হবে।</p>`;
  window._orderMsg=msg;
  box.scrollIntoView({behavior:"smooth"});
 }
@@ -598,7 +675,7 @@ function copyOrder(){
  if(navigator.clipboard&&window._orderMsg){navigator.clipboard.writeText(window._orderMsg).then(()=>toast("কপি হয়েছে"))}
  else toast("মেসেজটি সিলেক্ট করে কপি করুন");
 }
-renderHero();renderCats();renderGrid();refreshCartUI();
+renderHero();renderCats();renderFilters();renderGrid();refreshCartUI();
 </script>
 </body>
 </html>
