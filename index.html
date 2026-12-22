@@ -9,6 +9,8 @@
 <meta property="og:title" content="MALHA SHOP — Your Everyday Shopping Destination">
 <meta property="og:description" content="Fashion, Electronics, Gadgets, Home & Kitchen — সারা বাংলাদেশে Cash on Delivery.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://mdhossainmahamuddm-dev.github.io/malha-shop-website/assets/hero.jpg">
+<link rel="icon" type="image/jpeg" href="assets/logo.jpg">
 <style>
 :root{--navy:#0B2A5B;--cta:#C2410C;--accent:#F97316;--red:#D92D20;--green:#0E7A3E;--bg:#fff;--soft:#F6F8FC;--text:#14213D;--muted:#5b6b8c;--border:#e3e9f4}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -41,7 +43,7 @@ header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 14px rg
 .catbar a,.catbar button{color:#fff;font-weight:700;font-size:14.5px;padding:11px 14px;white-space:nowrap;border-bottom:3px solid transparent}
 .catbar a:hover,.catbar button:hover{border-bottom-color:var(--accent);color:#ffd9b8}
 .catbar .flash{color:#ffb37a}
-.hero{background:linear-gradient(120deg,var(--navy) 0%,#123a7a 55%,#7a2d08 130%);color:#fff;padding:42px 0 48px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(100deg,rgba(11,42,91,.96) 0%,rgba(18,58,122,.88) 55%,rgba(122,45,8,.55) 130%),url("assets/hero.jpg") center/cover;color:#fff;padding:42px 0 48px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(249,115,22,.22)}
 .hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:30px;align-items:center;position:relative;z-index:1}
 .hero .kicker{display:inline-block;background:var(--accent);color:var(--navy);font-weight:800;font-size:13px;padding:5px 14px;border-radius:999px;margin-bottom:14px}
@@ -79,7 +81,14 @@ h2{font-size:26px;color:var(--navy)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .card{background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
 .card:hover{box-shadow:0 10px 28px rgba(11,42,91,.13);transform:translateY(-3px)}
-.thumb{height:158px;display:grid;place-items:center;color:#fff;position:relative;cursor:pointer}
+.thumb{height:190px;display:grid;place-items:center;color:#fff;position:relative;cursor:pointer;overflow:hidden;background:#f6f8fc}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.modalImg{width:100%;height:300px;object-fit:cover;border-radius:14px;display:block}
+.heroCard img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none}
+.related img{width:100%;height:64px;object-fit:cover;border-radius:9px;display:block;margin-bottom:7px}
+.cartline img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+.logo img,.flogo img{width:44px;height:44px;border-radius:11px;object-fit:cover;flex:none}
+.cat img{width:100%;height:74px;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px}
 .thumb .mono{font-size:54px;font-weight:800;text-shadow:0 2px 12px rgba(0,0,0,.3)}
 .thumb svg{width:64px;height:64px;fill:rgba(255,255,255,.92);filter:drop-shadow(0 3px 8px rgba(0,0,0,.3))}
 .badgeOff{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px}
@@ -246,7 +255,7 @@ footer .cols{grid-template-columns:1.5fr 1fr 1fr}
 
 <header>
 <div class="wrap hrow">
-<a class="logo" href="#"><span class="mark">M</span><span>MALHA SHOP<small>Your Everyday Shopping Destination</small></span></a>
+<a class="logo" href="#"><img src="assets/logo.jpg" alt="MALHA SHOP logo"><span>MALHA SHOP<small>Your Everyday Shopping Destination</small></span></a>
 <form class="hsearch" onsubmit="return doSearch(event)">
 <input id="searchInput" type="text" placeholder="পণ্য খুঁজুন — kettle, mask, comforter, humidifier...">
 <button type="submit">খুঁজুন</button>
@@ -375,7 +384,7 @@ footer .cols{grid-template-columns:1.5fr 1fr 1fr}
 </div>
 <div class="cols">
 <div>
-<div class="flogo"><span class="mark">M</span><span>MALHA SHOP</span></div>
+<div class="flogo"><img src="assets/logo.jpg" alt="MALHA SHOP logo" loading="lazy"><span>MALHA SHOP</span></div>
 <p>Your Everyday Shopping Destination। Fashion, Electronics, Gadgets আর Kitchen পণ্য — সারা বাংলাদেশে Cash on Delivery, পণ্য হাতে পেয়ে টাকা দিন।</p>
 <a class="waBtn" href="https://www.facebook.com/malhashop07" target="_blank" rel="noopener">Chat on Messenger</a>
 <div class="socials"><a href="https://www.facebook.com/malhashop07" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a></div>
@@ -438,36 +447,36 @@ bulb:"M12 2a7 7 0 0 1 4 12.7V17a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-2.3A7 7 0 0 1 12
 beanie:"M12 3a8 8 0 0 1 8 8v1H4v-1a8 8 0 0 1 8-8zm-9 11h18a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"
 };
 const PRODUCTS=[
-{id:1,name:"Foldable Portable Electric Kettle 600W",bn:"ভাঁজ করা ইলেকট্রিক কেটলি",cat:"Kitchen",price:899,market:950,icon:"kettle",note:"ব্যবহার শেষে ভাঁজ করে রাখা যায়, জায়গা লাগে কম। হোস্টেল, অফিস, রাতে চা ও বেবি ফুডের জন্য।",color:"white",size:"Standard",grad:"linear-gradient(135deg,#C2410C,#F97316)",tag:"সেরা পণ্য"},
-{id:2,name:"Microplush Electric Heating Pad 30×59cm",bn:"ইলেকট্রিক হিটিং প্যাড",cat:"Electronics & Gadgets",price:1390,market:1473,icon:"pad",note:"কোমর ও পিঠের আরামের জন্য। বয়স্ক বাবা-মায়ের জন্য উপযোগী। এটি কম্বল নয়, সাইজ 30×59cm।",color:"grey",size:"Standard",grad:"linear-gradient(135deg,#0B2A5B,#1b4a94)",tag:"সেরা পণ্য"},
-{id:3,name:"Full Face Cover Winter Mask 3-in-1",bn:"ফুল ফেস শীতের মাস্ক",cat:"Fashion",price:349,market:390,icon:"mask",note:"হুড + মাস্ক + নেক ওয়ার্মার একসাথে, পোলার ফ্লিস। মাফলারসহ বান্ডল ৳549। বাইক ও যাতায়াতের জন্য।",color:"black",size:"Free size",grad:"linear-gradient(135deg,#123a7a,#0E7A3E)",tag:"সেরা পণ্য"},
-{id:4,name:"King Size Winter Comforter 84×92 inch",bn:"কিং সাইজ শীতের কমফোর্টার",cat:"Fashion",price:1599,market:1680,icon:"comforter",note:"বড় সাইজের পলি-ফাইবার কমফোর্টার, শীতে উষ্ণ ঘুমের জন্য।",color:"pink",size:"Standard",grad:"linear-gradient(135deg,#5b2a86,#8b46c7)"},
-{id:5,name:"Electric Shoe & Socks Dryer",bn:"ইলেকট্রিক জুতা শুকানোর মেশিন",cat:"Kitchen",price:1090,market:1155,icon:"shoe",note:"ভাঁজ করা যায়, টাইমারসহ। ভেজা জুতা ও মোজা শুকাতে সাহায্য করে।",color:"white",size:"Standard",grad:"linear-gradient(135deg,#0e7490,#22a7c6)"},
-{id:6,name:"Flame Mini Humidifier 180ml USB-C",bn:"ফ্লেম মিনি হিউমিডিফায়ার",cat:"Kitchen",price:1290,market:1500,icon:"humidifier",note:"ডেস্ক ও বেডসাইডের জন্য ছোট হিউমিডিফায়ার, আগুনের শিখার মতো আলোর ইফেক্ট।",color:"red",size:"Standard",grad:"linear-gradient(135deg,#9a3412,#ea580c)"},
-{id:7,name:"360° Rotating Metal Spice Rack",bn:"ঘূর্ণায়মান মসলা র‍্যাক",cat:"Kitchen",price:990,market:1250,icon:"rack",note:"মেটাল লেজি সুসান র‍্যাক — রান্নাঘরের মসলা গুছিয়ে রাখুন, ঘুরিয়ে সহজে নিন।",color:"grey",size:"Standard",grad:"linear-gradient(135deg,#3f6212,#65a30d)"},
-{id:8,name:"Black Muffler for Men 6 ft",bn:"কালো মাফলার ৬ ফুট",cat:"Fashion",price:249,market:269,icon:"muffler",note:"শীতে গলা ঢাকার জন্য লম্বা মাফলার। ২টি একসাথে ৳449।",color:"black",size:"Free size",grad:"linear-gradient(135deg,#1f2937,#4b5563)"},
-{id:9,name:"Walton 18W Emergency AC/DC Bulb",bn:"ওয়ালটন ইমার্জেন্সি বাল্ব",cat:"Electronics & Gadgets",price:699,market:770,icon:"bulb",note:"বিদ্যুৎ গেলেও জ্বলে। ২টি একসাথে ৳1,299। হোল্ডারের ধরন অর্ডারের সময় নিশ্চিত করা হবে।",color:"yellow",size:"Standard",grad:"linear-gradient(135deg,#a16207,#eab308)"},
-{id:10,name:"Sherpa Earflap Beanie Cap Free Size",bn:"শেরপা কানঢাকা টুপি",cat:"Fashion",price:649,market:1050,icon:"beanie",note:"ভেতরে শেরপা আস্তর, কান ঢাকা থাকে। ফ্রি সাইজ, শীতে মাথা উষ্ণ রাখে।",color:"purple",size:"Free size",grad:"linear-gradient(135deg,#7c2d12,#b45309)"},
-{id:11,name:"Rechargeable Lint Remover",bn:"রিচার্জেবল লিন্ট রিমুভার",cat:"Accessories",price:450,market:550,icon:"pad",note:"শীতের কাপড় ও সোয়েটারের লিন্ট/ববলিন পরিষ্কার করুন, কাপড় দেখাবে নতুনের মতো।",color:"white",size:"Standard",grad:"linear-gradient(135deg,#0B2A5B,#2563eb)",tag:"SupplySetu থেকে"},
-{id:12,name:"Hand Warmer Power Bank",bn:"হ্যান্ড ওয়ার্মার পাওয়ার ব্যাংক",cat:"Electronics & Gadgets",price:950,market:1050,icon:"bulb",note:"শীতে হাত গরম রাখে, সাথে পাওয়ার ব্যাংক হিসেবেও ব্যবহার করা যায়।",color:"pink",size:"Standard",grad:"linear-gradient(135deg,#be185d,#f472b6)",tag:"SupplySetu থেকে"},
-{id:13,name:"Rechargeable Heating Neckband",bn:"হিটিং নেকব্যান্ড",cat:"Electronics & Gadgets",price:1350,market:1450,icon:"muffler",note:"ঘাড় ও গলা গরম রাখার রিচার্জেবল নেকব্যান্ড, শীতের যাতায়াতে আরাম।",color:"grey",size:"Free size",grad:"linear-gradient(135deg,#334155,#64748b)",tag:"SupplySetu থেকে"},
-{id:14,name:"Handheld Garment Steamer",bn:"হ্যান্ডহেল্ড গার্মেন্ট স্টিমার",cat:"Accessories",price:990,market:1190,icon:"humidifier",note:"কাপড়ের ভাঁজ দ্রুত সোজা করুন, আয়রনের ঝামেলা ছাড়াই বাসা ও ভ্রমণে।",color:"white",size:"Standard",grad:"linear-gradient(135deg,#0e7490,#06b6d4)",tag:"SupplySetu থেকে"},
-{id:15,name:"Vacuum Flask 1 Litre",bn:"ভ্যাকুয়াম ফ্লাস্ক ১ লিটার",cat:"Kitchen",price:460,market:675,icon:"kettle",note:"গরম পানি/চা অনেকক্ষণ গরম রাখে, বাসা-অফিস-ভ্রমণের জন্য ১ লিটার।",color:"grey",size:"Standard",grad:"linear-gradient(135deg,#374151,#6b7280)",tag:"SupplySetu থেকে"},
-{id:16,name:"Rechargeable LED Flashlight",bn:"রিচার্জেবল টর্চ লাইট",cat:"Electronics & Gadgets",price:750,market:920,icon:"bulb",note:"বিদ্যুৎ গেলে ও রাতে চলাচলে উজ্জ্বল আলো, রিচার্জেবল।",color:"black",size:"Standard",grad:"linear-gradient(135deg,#111827,#374151)",tag:"SupplySetu থেকে"},
-{id:17,name:"Motion Sensor LED Strip Light",bn:"মোশন সেন্সর লাইট",cat:"Electronics & Gadgets",price:350,market:350,icon:"bulb",note:"মানুষ এলে নিজে জ্বলে ওঠে — সিঁড়ি, আলমারি ও বাথরুমের জন্য।",color:"white",size:"Standard",grad:"linear-gradient(135deg,#a16207,#facc15)",tag:"SupplySetu থেকে"},
-{id:18,name:"USB Electric Foot Warmer Mat",bn:"পা গরম করার ম্যাট",cat:"Electronics & Gadgets",price:1250,market:1950,icon:"pad",note:"ডেস্কে বসে কাজের সময় পা গরম রাখে, USB দিয়ে চলে।",color:"grey",size:"Standard",grad:"linear-gradient(135deg,#7c2d12,#ea580c)",tag:"SupplySetu থেকে"},
-{id:19,name:"Electric Mug Warmer Set",bn:"মগ গরম রাখার প্যাড",cat:"Kitchen",price:1190,market:1190,icon:"pad",note:"চা-কফি ঠান্ডা হবে না, মগ বসালেই গরম থাকবে অফিসের ডেস্কে।",color:"black",size:"Standard",grad:"linear-gradient(135deg,#78350f,#d97706)",tag:"SupplySetu থেকে"},
-{id:20,name:"Sandwich Maker",bn:"স্যান্ডউইচ মেকার",cat:"Kitchen",price:1288,market:1407,icon:"comforter",note:"বাসায় সহজে গরম স্যান্ডউইচ, সকালের নাস্তা ও বিকেলের স্ন্যাকসের জন্য।",color:"red",size:"Standard",grad:"linear-gradient(135deg,#991b1b,#ef4444)",tag:"SupplySetu থেকে"},
-{id:21,name:"Microfiber Hair Drying Cap",bn:"চুল শুকানোর ক্যাপ",cat:"Fashion",price:285,market:450,icon:"beanie",note:"গোসলের পর চুলের পানি দ্রুত শুষে নেয়, শীতে ঠান্ডা লাগার ভয় কম।",color:"pink",size:"Free size",grad:"linear-gradient(135deg,#9d174d,#ec4899)",tag:"SupplySetu থেকে"},
-{id:22,name:"Electric Baby Nail Trimmer 6-in-1",bn:"বেবি নেইল ট্রিমার",cat:"Baby Item",price:372,market:372,icon:"mask",note:"শিশুর নখ নিরাপদে কাটার ইলেকট্রিক ট্রিমার, ৬টি হেডসহ।",color:"white",size:"Standard",grad:"linear-gradient(135deg,#0E7A3E,#22c55e)",tag:"SupplySetu থেকে"}
+{id:1,img:"assets/p-kettle.jpg",name:"Foldable Portable Electric Kettle 600W",bn:"ভাঁজ করা ইলেকট্রিক কেটলি",cat:"Kitchen",price:899,market:950,icon:"kettle",note:"ব্যবহার শেষে ভাঁজ করে রাখা যায়, জায়গা লাগে কম। হোস্টেল, অফিস, রাতে চা ও বেবি ফুডের জন্য।",color:"white",size:"Standard",grad:"linear-gradient(135deg,#C2410C,#F97316)",tag:"সেরা পণ্য"},
+{id:2,img:"assets/p-heating-pad.jpg",name:"Microplush Electric Heating Pad 30×59cm",bn:"ইলেকট্রিক হিটিং প্যাড",cat:"Electronics & Gadgets",price:1390,market:1473,icon:"pad",note:"কোমর ও পিঠের আরামের জন্য। বয়স্ক বাবা-মায়ের জন্য উপযোগী। এটি কম্বল নয়, সাইজ 30×59cm।",color:"grey",size:"Standard",grad:"linear-gradient(135deg,#0B2A5B,#1b4a94)",tag:"সেরা পণ্য"},
+{id:3,img:"assets/p-winter-mask.jpg",name:"Full Face Cover Winter Mask 3-in-1",bn:"ফুল ফেস শীতের মাস্ক",cat:"Fashion",price:349,market:390,icon:"mask",note:"হুড + মাস্ক + নেক ওয়ার্মার একসাথে, পোলার ফ্লিস। মাফলারসহ বান্ডল ৳549। বাইক ও যাতায়াতের জন্য।",color:"black",size:"Free size",grad:"linear-gradient(135deg,#123a7a,#0E7A3E)",tag:"সেরা পণ্য"},
+{id:4,img:"assets/p-comforter.jpg",name:"King Size Winter Comforter 84×92 inch",bn:"কিং সাইজ শীতের কমফোর্টার",cat:"Fashion",price:1599,market:1680,icon:"comforter",note:"বড় সাইজের পলি-ফাইবার কমফোর্টার, শীতে উষ্ণ ঘুমের জন্য।",color:"pink",size:"Standard",grad:"linear-gradient(135deg,#5b2a86,#8b46c7)"},
+{id:5,img:"assets/p-shoe-dryer.jpg",name:"Electric Shoe & Socks Dryer",bn:"ইলেকট্রিক জুতা শুকানোর মেশিন",cat:"Kitchen",price:1090,market:1155,icon:"shoe",note:"ভাঁজ করা যায়, টাইমারসহ। ভেজা জুতা ও মোজা শুকাতে সাহায্য করে।",color:"white",size:"Standard",grad:"linear-gradient(135deg,#0e7490,#22a7c6)"},
+{id:6,img:"assets/p-humidifier.jpg",name:"Flame Mini Humidifier 180ml USB-C",bn:"ফ্লেম মিনি হিউমিডিফায়ার",cat:"Kitchen",price:1290,market:1500,icon:"humidifier",note:"ডেস্ক ও বেডসাইডের জন্য ছোট হিউমিডিফায়ার, আগুনের শিখার মতো আলোর ইফেক্ট।",color:"red",size:"Standard",grad:"linear-gradient(135deg,#9a3412,#ea580c)"},
+{id:7,img:"assets/p-spice-rack.jpg",name:"360° Rotating Metal Spice Rack",bn:"ঘূর্ণায়মান মসলা র‍্যাক",cat:"Kitchen",price:990,market:1250,icon:"rack",note:"মেটাল লেজি সুসান র‍্যাক — রান্নাঘরের মসলা গুছিয়ে রাখুন, ঘুরিয়ে সহজে নিন।",color:"grey",size:"Standard",grad:"linear-gradient(135deg,#3f6212,#65a30d)"},
+{id:8,img:"assets/p-muffler.jpg",name:"Black Muffler for Men 6 ft",bn:"কালো মাফলার ৬ ফুট",cat:"Fashion",price:249,market:269,icon:"muffler",note:"শীতে গলা ঢাকার জন্য লম্বা মাফলার। ২টি একসাথে ৳449।",color:"black",size:"Free size",grad:"linear-gradient(135deg,#1f2937,#4b5563)"},
+{id:9,img:"assets/p-bulb.jpg",name:"Walton 18W Emergency AC/DC Bulb",bn:"ওয়ালটন ইমার্জেন্সি বাল্ব",cat:"Electronics & Gadgets",price:699,market:770,icon:"bulb",note:"বিদ্যুৎ গেলেও জ্বলে। ২টি একসাথে ৳1,299। হোল্ডারের ধরন অর্ডারের সময় নিশ্চিত করা হবে।",color:"yellow",size:"Standard",grad:"linear-gradient(135deg,#a16207,#eab308)"},
+{id:10,img:"assets/p-beanie.jpg",name:"Sherpa Earflap Beanie Cap Free Size",bn:"শেরপা কানঢাকা টুপি",cat:"Fashion",price:649,market:1050,icon:"beanie",note:"ভেতরে শেরপা আস্তর, কান ঢাকা থাকে। ফ্রি সাইজ, শীতে মাথা উষ্ণ রাখে।",color:"purple",size:"Free size",grad:"linear-gradient(135deg,#7c2d12,#b45309)"},
+{id:11,img:"assets/p-lint-remover.jpg",name:"Rechargeable Lint Remover",bn:"রিচার্জেবল লিন্ট রিমুভার",cat:"Accessories",price:450,market:550,icon:"pad",note:"শীতের কাপড় ও সোয়েটারের লিন্ট/ববলিন পরিষ্কার করুন, কাপড় দেখাবে নতুনের মতো।",color:"white",size:"Standard",grad:"linear-gradient(135deg,#0B2A5B,#2563eb)",tag:"SupplySetu থেকে"},
+{id:12,img:"assets/p-hand-warmer.jpg",name:"Hand Warmer Power Bank",bn:"হ্যান্ড ওয়ার্মার পাওয়ার ব্যাংক",cat:"Electronics & Gadgets",price:950,market:1050,icon:"bulb",note:"শীতে হাত গরম রাখে, সাথে পাওয়ার ব্যাংক হিসেবেও ব্যবহার করা যায়।",color:"pink",size:"Standard",grad:"linear-gradient(135deg,#be185d,#f472b6)",tag:"SupplySetu থেকে"},
+{id:13,img:"assets/p-heating-neckband.jpg",name:"Rechargeable Heating Neckband",bn:"হিটিং নেকব্যান্ড",cat:"Electronics & Gadgets",price:1350,market:1450,icon:"muffler",note:"ঘাড় ও গলা গরম রাখার রিচার্জেবল নেকব্যান্ড, শীতের যাতায়াতে আরাম।",color:"grey",size:"Free size",grad:"linear-gradient(135deg,#334155,#64748b)",tag:"SupplySetu থেকে"},
+{id:14,img:"assets/p-garment-steamer.jpg",name:"Handheld Garment Steamer",bn:"হ্যান্ডহেল্ড গার্মেন্ট স্টিমার",cat:"Accessories",price:990,market:1190,icon:"humidifier",note:"কাপড়ের ভাঁজ দ্রুত সোজা করুন, আয়রনের ঝামেলা ছাড়াই বাসা ও ভ্রমণে।",color:"white",size:"Standard",grad:"linear-gradient(135deg,#0e7490,#06b6d4)",tag:"SupplySetu থেকে"},
+{id:15,img:"assets/p-vacuum-flask.jpg",name:"Vacuum Flask 1 Litre",bn:"ভ্যাকুয়াম ফ্লাস্ক ১ লিটার",cat:"Kitchen",price:460,market:675,icon:"kettle",note:"গরম পানি/চা অনেকক্ষণ গরম রাখে, বাসা-অফিস-ভ্রমণের জন্য ১ লিটার।",color:"grey",size:"Standard",grad:"linear-gradient(135deg,#374151,#6b7280)",tag:"SupplySetu থেকে"},
+{id:16,img:"assets/p-flashlight.jpg",name:"Rechargeable LED Flashlight",bn:"রিচার্জেবল টর্চ লাইট",cat:"Electronics & Gadgets",price:750,market:920,icon:"bulb",note:"বিদ্যুৎ গেলে ও রাতে চলাচলে উজ্জ্বল আলো, রিচার্জেবল।",color:"black",size:"Standard",grad:"linear-gradient(135deg,#111827,#374151)",tag:"SupplySetu থেকে"},
+{id:17,img:"assets/p-motion-strip.jpg",name:"Motion Sensor LED Strip Light",bn:"মোশন সেন্সর লাইট",cat:"Electronics & Gadgets",price:350,market:350,icon:"bulb",note:"মানুষ এলে নিজে জ্বলে ওঠে — সিঁড়ি, আলমারি ও বাথরুমের জন্য।",color:"white",size:"Standard",grad:"linear-gradient(135deg,#a16207,#facc15)",tag:"SupplySetu থেকে"},
+{id:18,img:"assets/p-foot-warmer.jpg",name:"USB Electric Foot Warmer Mat",bn:"পা গরম করার ম্যাট",cat:"Electronics & Gadgets",price:1250,market:1950,icon:"pad",note:"ডেস্কে বসে কাজের সময় পা গরম রাখে, USB দিয়ে চলে।",color:"grey",size:"Standard",grad:"linear-gradient(135deg,#7c2d12,#ea580c)",tag:"SupplySetu থেকে"},
+{id:19,img:"assets/p-mug-warmer.jpg",name:"Electric Mug Warmer Set",bn:"মগ গরম রাখার প্যাড",cat:"Kitchen",price:1190,market:1190,icon:"pad",note:"চা-কফি ঠান্ডা হবে না, মগ বসালেই গরম থাকবে অফিসের ডেস্কে।",color:"black",size:"Standard",grad:"linear-gradient(135deg,#78350f,#d97706)",tag:"SupplySetu থেকে"},
+{id:20,img:"assets/p-sandwich-maker.jpg",name:"Sandwich Maker",bn:"স্যান্ডউইচ মেকার",cat:"Kitchen",price:1288,market:1407,icon:"comforter",note:"বাসায় সহজে গরম স্যান্ডউইচ, সকালের নাস্তা ও বিকেলের স্ন্যাকসের জন্য।",color:"red",size:"Standard",grad:"linear-gradient(135deg,#991b1b,#ef4444)",tag:"SupplySetu থেকে"},
+{id:21,img:"assets/p-hair-cap.jpg",name:"Microfiber Hair Drying Cap",bn:"চুল শুকানোর ক্যাপ",cat:"Fashion",price:285,market:450,icon:"beanie",note:"গোসলের পর চুলের পানি দ্রুত শুষে নেয়, শীতে ঠান্ডা লাগার ভয় কম।",color:"pink",size:"Free size",grad:"linear-gradient(135deg,#9d174d,#ec4899)",tag:"SupplySetu থেকে"},
+{id:22,img:"assets/p-baby-nail-trimmer.jpg",name:"Electric Baby Nail Trimmer 6-in-1",bn:"বেবি নেইল ট্রিমার",cat:"Baby Item",price:372,market:372,icon:"mask",note:"শিশুর নখ নিরাপদে কাটার ইলেকট্রিক ট্রিমার, ৬টি হেডসহ।",color:"white",size:"Standard",grad:"linear-gradient(135deg,#0E7A3E,#22c55e)",tag:"SupplySetu থেকে"}
 ];
 const CATS=["সব","Accessories","Electronics & Gadgets","Kitchen","Baby Item","Fashion"];
 const CATINFO={
-"Accessories":{bn:"এক্সেসরিজ ও যত্নের পণ্য",path:"M12 2a5 5 0 0 1 5 5c0 2-1 3.4-2.4 4.3L17 20H7l2.4-8.7C8 10.4 7 9 7 7a5 5 0 0 1 5-5z"},
-"Electronics & Gadgets":{bn:"ইলেকট্রনিক্স ও গ্যাজেট",path:"M13 2L4 14h6l-1 8 9-12h-6l1-8z"},
-"Kitchen":{bn:"রান্নাঘরের পণ্য",path:"M7 2v8H5V2H3v8a2 2 0 0 0 2 2v10h2V12a2 2 0 0 0 2-2V2H7zm9 0c-1.7 0-3 2.2-3 5 0 2.3.9 4 2 4.6V22h2V2h-1z"},
-"Baby Item":{bn:"শিশুদের যত্নের পণ্য",path:"M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm-7 18a7 7 0 0 1 14 0v1H5v-1z"},
-"Fashion":{bn:"পোশাক ও শীতের আইটেম",path:"M9 3L4 7l3 3v11h10V10l3-3-5-4a3 3 0 0 1-6 0z"}};
+"Accessories":{img:"p-lint-remover",bn:"এক্সেসরিজ ও যত্নের পণ্য",path:"M12 2a5 5 0 0 1 5 5c0 2-1 3.4-2.4 4.3L17 20H7l2.4-8.7C8 10.4 7 9 7 7a5 5 0 0 1 5-5z"},
+"Electronics & Gadgets":{img:"p-hand-warmer",bn:"ইলেকট্রনিক্স ও গ্যাজেট",path:"M13 2L4 14h6l-1 8 9-12h-6l1-8z"},
+"Kitchen":{img:"p-kettle",bn:"রান্নাঘরের পণ্য",path:"M7 2v8H5V2H3v8a2 2 0 0 0 2 2v10h2V12a2 2 0 0 0 2-2V2H7zm9 0c-1.7 0-3 2.2-3 5 0 2.3.9 4 2 4.6V22h2V2h-1z"},
+"Baby Item":{img:"p-baby-nail-trimmer",bn:"শিশুদের যত্নের পণ্য",path:"M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm-7 18a7 7 0 0 1 14 0v1H5v-1z"},
+"Fashion":{img:"p-winter-mask",bn:"পোশাক ও শীতের আইটেম",path:"M9 3L4 7l3 3v11h10V10l3-3-5-4a3 3 0 0 1-6 0z"}};
 const DISTRICTS=["ঢাকা","চট্টগ্রাম","খুলনা","রাজশাহী","বরিশাল","সিলেট","রংপুর","ময়মনসিংহ","কুমিল্লা","নারায়ণগঞ্জ","গাজীপুর","টাঙ্গাইল","যশোর","কুষ্টিয়া","বগুড়া","দিনাজপুর","পটুয়াখালী","বরগুনা","পিরোজপুর","অন্যান্য"];
 let activeCat="সব",query="",cart={},modalQty=1,modalId=null,activeColor="",activeSizes=new Set();
 const COLORS=[["black","#111","কালো"],["red","#e11d48","লাল"],["pink","#f9a8d4","গোলাপি"],["purple","#7c3aed","বেগুনি"],["white","#fff","সাদা"],["yellow","#facc15","হলুদ"],["grey","#9ca3af","ধূসর"]];
@@ -479,8 +488,9 @@ const iconSvg=p=>`<svg viewBox="0 0 24 24"><path d="${ICONS[p.icon]}"/></svg>`;
 
 function cardHTML(p){
  return `<article class="card">
-  <div class="thumb" style="background:${p.grad}" onclick="openProduct(${p.id})">
-   ${off(p)>0?`<span class="badgeOff">${off(p)}% ছাড়</span>`:""}${p.tag?`<span class="tagBest">${p.tag}</span>`:""}${iconSvg(p)}
+  <div class="thumb" onclick="openProduct(${p.id})">
+   <img src="${p.img}" alt="${p.name}" loading="lazy">
+   ${off(p)>0?`<span class="badgeOff">${off(p)}% ছাড়</span>`:""}${p.tag?`<span class="tagBest">${p.tag}</span>`:""}
   </div>
   <div class="body"><span class="catname">${p.cat}</span>
   <h3 onclick="openProduct(${p.id})">${p.name}</h3><p>${p.note}</p>
@@ -493,14 +503,14 @@ function cardHTML(p){
 function renderHero(){
  $("heroCards").innerHTML=PRODUCTS.slice(0,3).map(p=>`
  <button class="heroCard" onclick="openProduct(${p.id})">
-  <span class="thumbMini" style="background:${p.grad}">${p.bn.charAt(0)}</span>
+  <img src="${p.img}" alt="${p.name}">
   <span><b>${p.bn}</b><span class="hp">${fmt(p.price)}</span><s>${fmt(p.market)}</s></span>
  </button>`).join("");
  $("flashGrid").innerHTML=PRODUCTS.slice(0,3).map(cardHTML).join("");
 }
 function renderCats(){
  $("catCards").innerHTML=Object.keys(CATINFO).map(c=>
-  `<button class="cat" onclick="setCat('${c}')"><svg viewBox="0 0 24 24" fill="#C2410C"><path d="${CATINFO[c].path}"/></svg>${c}<small>${CATINFO[c].bn}</small></button>`).join("");
+  `<button class="cat" onclick="setCat('${c}')"><img src="assets/${CATINFO[c].img}.jpg" alt="${c}" loading="lazy">${c}<small>${CATINFO[c].bn}</small></button>`).join("");
  $("chips").innerHTML=CATS.map(c=>`<button class="chip ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("");
 }
 function setCat(c){activeCat=c;renderCats();renderGrid();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
@@ -538,7 +548,7 @@ function renderGrid(){
   (!activeSizes.size||activeSizes.has(p.size))&&
   (!query||(p.name+" "+p.bn+" "+p.cat).toLowerCase().includes(query)));
  if(list.length){$("grid").innerHTML=list.map(cardHTML).join("");return}
- const comingSoon=(activeCat==="Accessories"||activeCat==="Baby Item")&&!query&&!activeColor&&!activeSizes.size&&inStock&&brand;
+ const comingSoon=false;
  $("grid").innerHTML=comingSoon?
  `<div class="empty"><b style="color:var(--navy);font-size:17px">এই ক্যাটাগরিতে পণ্য আসছে</b><br>নতুন পণ্য যোগ হলে এখানেই দেখতে পাবেন। ততদিন অন্য ক্যাটাগরি দেখুন অথবা কল করুন 01780-246863।</div>`:
  `<div class="empty"><b style="color:var(--navy);font-size:17px">কোনো পণ্য পাওয়া যায়নি</b><br>ফিল্টার বদলে দেখুন।<br><button class="clearFilters" onclick="clearFilters()">সব ফিল্টার মুছুন</button></div>`;
@@ -562,8 +572,8 @@ function openProduct(id){
  const p=PRODUCTS.find(x=>x.id===id);modalId=id;modalQty=1;
  const related=PRODUCTS.filter(x=>x.id!==id&&(x.cat===p.cat)).concat(PRODUCTS.filter(x=>x.id!==id&&x.cat!==p.cat)).slice(0,3);
  openSheet(`<button class="close" onclick="closeSheet()">×</button>
- <div class="thumb" style="background:${p.grad};border-radius:14px;margin-bottom:14px;cursor:default">
-  ${off(p)>0?`<span class="badgeOff">${off(p)}% ছাড়</span>`:""}${iconSvg(p)}</div>
+ <div style="position:relative;margin-bottom:14px"><img class="modalImg" src="${p.img}" alt="${p.name}">
+  ${off(p)>0?`<span class="badgeOff">${off(p)}% ছাড়</span>`:""}</div>
  <span class="catname" style="font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase">${p.cat}</span>
  <h3>${p.name}</h3><p style="color:var(--muted)">${p.bn}</p>
  <p style="margin:10px 0">${p.note}</p>
@@ -583,7 +593,7 @@ function openProduct(id){
  </div>
  <h3 style="font-size:16px;margin-top:16px">আরও পণ্য দেখুন</h3>
  <div class="related">${related.map(r=>`
-  <button onclick="openProduct(${r.id})"><span class="rthumb" style="background:${r.grad}">${r.bn.charAt(0)}</span>
+  <button onclick="openProduct(${r.id})"><img src="${r.img}" alt="${r.name}" loading="lazy">
   <b>${r.bn}</b><span>${fmt(r.price)}</span></button>`).join("")}</div>`);
 }
 function modalChange(d){modalQty=Math.max(1,modalQty+d);$("modalQty").textContent=modalQty}
@@ -596,7 +606,7 @@ function cartTotals(area){
 function cartLinesHTML(){
  return Object.keys(cart).map(id=>{const p=PRODUCTS.find(x=>x.id==id);return `
  <div class="cartline">
-  <span class="cthumb" style="background:${p.grad}">${p.bn.charAt(0)}</span>
+  <img src="${p.img}" alt="${p.name}" loading="lazy">
   <div><b>${p.name}</b><span class="cp">${fmt(p.price)} × ${cart[id]}</span><br>
   <span class="qty" style="margin-top:6px"><button onclick="changeQty(${id},-1)">−</button>${cart[id]}<button onclick="changeQty(${id},1)">+</button></span></div>
   <span class="lt">${fmt(p.price*cart[id])}</span>
