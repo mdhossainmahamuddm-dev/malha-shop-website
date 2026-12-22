@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MALHA SHOP | মালহা শপ — Your Everyday Shopping Destination</title>
+<meta name="description" content="MALHA SHOP (মালহা শপ) — Bangladesh online shopping: Fashion, Electronics, Gadgets, Home & Kitchen. সারা বাংলাদেশে Cash on Delivery. Foldable electric kettle, heating pad, winter mask, comforter, humidifier ও আরও অনেক পণ্য।">
+<meta name="keywords" content="MALHA SHOP, মালহা শপ, online shopping Bangladesh, cash on delivery, electric kettle, heating pad, winter mask, comforter, humidifier, spice rack, gadget, home kitchen, fashion">
+<meta property="og:title" content="MALHA SHOP — Your Everyday Shopping Destination">
+<meta property="og:description" content="Fashion, Electronics, Gadgets, Home & Kitchen — সারা বাংলাদেশে Cash on Delivery.">
+<meta property="og:type" content="website">
+<style>
+:root{--navy:#0B2A5B;--cta:#C2410C;--accent:#F97316;--red:#D92D20;--green:#0E7A3E;--bg:#fff;--soft:#F6F8FC;--text:#14213D;--muted:#5b6b8c;--border:#e3e9f4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.topbar{background:var(--navy);color:#fff;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding:8px 16px;flex-wrap:wrap}
+.topbar a{color:#ffd9b8;font-weight:600}
+header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40}
+header .wrap{display:flex;align-items:center;gap:14px;padding:12px 16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--navy)}
+.logo .mark{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--navy),#123a7a);color:#fff;display:grid;place-items:center;font-size:22px;position:relative}
+.logo .mark::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+nav.main{margin-left:auto;display:flex;gap:16px;font-weight:600;font-size:15px;flex-wrap:wrap}
+nav.main a:hover{color:var(--cta)}
+.cartbtn{background:var(--cta);color:#fff;padding:9px 16px;border-radius:999px;font-weight:700}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#123a7a 60%,#1b4a94 100%);color:#fff;padding:44px 0 52px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;max-width:640px}
+.hero h1 span{color:var(--accent)}
+.hero p{margin:12px 0 22px;color:#d7e3f7;max-width:560px}
+.search{display:flex;max-width:560px;background:#fff;border-radius:999px;overflow:hidden}
+.search input{flex:1;border:0;padding:14px 18px;font:inherit;min-width:0}
+.search button{background:var(--cta);color:#fff;padding:0 24px;font-weight:700}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;font-size:14px}
+.trust span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px}
+section{padding:38px 0}
+section.soft{background:var(--soft)}
+h2{font-size:26px;color:var(--navy);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:20px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.cat{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;font-weight:700;color:var(--navy);transition:.15s}
+.cat:hover{border-color:var(--accent);transform:translateY(-2px)}
+.cat svg{width:40px;height:40px;margin-bottom:8px}
+.cat small{display:block;color:var(--muted);font-weight:500}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:#fff;font-weight:600}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:150px;display:grid;place-items:center;color:#fff;position:relative}
+.thumb .mono{font-size:52px;font-weight:800;opacity:.95;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.thumb .tag{position:absolute;left:10px;top:10px;background:var(--accent);color:var(--navy);font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:16px;color:var(--navy)}
+.card .catname{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.card p{font-size:14px;color:var(--muted);flex:1}
+.price{font-size:20px;font-weight:800;color:var(--cta)}
+.price small{font-size:13px;color:var(--muted);font-weight:600}
+.card .actions{display:flex;gap:8px;margin-top:8px}
+.btn{flex:1;padding:11px;border-radius:10px;font-weight:700;text-align:center}
+.btn.buy{background:var(--cta);color:#fff}
+.btn.view{background:var(--soft);color:var(--navy);border:1px solid var(--border)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.step{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px}
+.step b{color:var(--navy);display:block;margin-bottom:4px}
+.step .n{width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--navy);font-weight:800;display:grid;place-items:center;margin-bottom:10px}
+details{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:700;color:var(--navy);cursor:pointer}
+details p{margin-top:8px;color:var(--muted);font-size:15px}
+.policy{font-size:15px;color:var(--muted)}
+.policy h3{color:var(--navy);margin:16px 0 4px}
+footer{background:var(--navy);color:#d7e3f7;padding:36px 0 24px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+footer h4{color:#fff;margin-bottom:10px}
+footer a{display:block;margin:5px 0}
+footer a:hover{color:var(--accent)}
+.copy{border-top:1px solid rgba(255,255,255,.2);margin-top:24px;padding-top:16px;font-size:13px}
+.overlay{position:fixed;inset:0;background:rgba(11,42,91,.55);display:none;z-index:60;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px}
+@media(min-width:700px){.overlay{align-items:center}.sheet{border-radius:20px}}
+.sheet h3{color:var(--navy);font-size:20px;margin-bottom:6px}
+.close{float:right;background:var(--soft);width:34px;height:34px;border-radius:50%;font-size:17px}
+.qty{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:999px;padding:4px 12px}
+.qty button{font-size:18px;background:none;width:26px}
+.cartline{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+.totals{margin:14px 0;font-size:15px}
+.totals div{display:flex;justify-content:space-between;padding:4px 0}
+.totals .grand{font-weight:800;font-size:18px;color:var(--navy);border-top:1px solid var(--border);margin-top:6px;padding-top:10px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px;color:var(--navy)}
+input[type=text],input[type=tel],textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font:inherit}
+.radio{display:flex;gap:10px;margin-top:6px}
+.radio label{flex:1;border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;cursor:pointer;margin:0}
+.radio input{margin-right:6px}
+.bigbtn{width:100%;background:var(--cta);color:#fff;padding:14px;border-radius:12px;font-weight:800;font-size:16px;margin-top:16px}
+.greenbtn{width:100%;background:var(--green);color:#fff;padding:13px;border-radius:12px;font-weight:700;margin-top:10px;text-align:center;display:block}
+.fb{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.fb a{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;font-weight:700;color:var(--navy);text-align:center}
+.fb a span{display:block;color:var(--muted);font-weight:500;font-size:14px;margin-top:4px}
+#orderMsg{white-space:pre-wrap;background:var(--soft);border:1px dashed var(--border);border-radius:12px;padding:14px;font-size:14px;margin-top:14px;display:none}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 20px;border-radius:999px;font-weight:600;display:none;z-index:80}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+<span>সারা বাংলাদেশে Cash on Delivery</span>
+<span>কল করুন: <a href="tel:+8801780246863">01780-246863</a></span>
+</div></div>
+
+<header><div class="wrap">
+<a class="logo" href="#"><span class="mark">M</span><span>MALHA SHOP<small>Your Everyday Shopping Destination</small></span></a>
+<nav class="main">
+<a href="#products">পণ্য</a>
+<a href="#how">অর্ডার করবেন যেভাবে</a>
+<a href="#faq">জিজ্ঞাসা</a>
+<a href="https://supplysetu.pages.dev" target="_blank" rel="noopener">Wholesale</a>
+</nav>
+<button class="cartbtn" onclick="openCart()">কার্ট (<span id="cartCount">0</span>)</button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<h1>প্রতিদিনের দরকারি পণ্য, <span>এক জায়গায়।</span></h1>
+<p>Fashion, Electronics, Gadgets আর Home &amp; Kitchen — মানসম্মত পণ্য সাশ্রয়ী দামে। পণ্য হাতে পেয়ে টাকা দিন, সারা বাংলাদেশে Cash on Delivery।</p>
+<form class="search" onsubmit="return doSearch(event)">
+<input id="searchInput" type="text" placeholder="পণ্য খুঁজুন — যেমন kettle, mask, comforter">
+<button type="submit">খুঁজুন</button>
+</form>
+<div class="trust">
+<span>Cash on Delivery</span><span>ঢাকায় ডেলিভারি ৳70</span><span>ঢাকার বাইরে ৳120</span><span>ফোনে অর্ডার নিশ্চিত করা হয়</span>
+</div>
+</div></div>
+
+<section><div class="wrap">
+<h2>ক্যাটাগরি</h2>
+<p class="sub">পছন্দের ক্যাটাগরিতে ক্লিক করলেই সেই পণ্যগুলো দেখবেন।</p>
+<div class="cats" id="catCards"></div>
+</div></section>
+
+<section class="soft" id="products"><div class="wrap">
+<h2>আমাদের পণ্য</h2>
+<p class="sub">দাম সব টাকায় (BDT)। অর্ডারের আগে ফোনে নিশ্চিত করা হবে।</p>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>অর্ডার করবেন যেভাবে</h2>
+<p class="sub">মাত্র ৪ ধাপে অর্ডার সম্পন্ন।</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><b>পণ্য বেছে নিন</b>কার্টে পণ্য যোগ করুন অথবা সরাসরি অর্ডার করুন।</div>
+<div class="step"><div class="n">2</div><b>তথ্য দিন</b>নাম, মোবাইল নম্বর আর ঠিকানা দিয়ে অর্ডার পাঠান।</div>
+<div class="step"><div class="n">3</div><b>ফোনে নিশ্চিত করুন</b>আমরা কল করে দাম ও ডেলিভারি চার্জ নিশ্চিত করব।</div>
+<div class="step"><div class="n">4</div><b>পণ্য পেয়ে টাকা দিন</b>Cash on Delivery — পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন।</div>
+</div>
+<div class="fb" style="margin-top:22px">
+<a href="https://www.facebook.com/malhashop07" target="_blank" rel="noopener">Facebook Page-e Follow করুন<span>MALHA SHOP @malhashop07</span></a>
+<a href="https://www.facebook.com/malhashop07" target="_blank" rel="noopener">Messenger-e অর্ডার করুন<span>Page-e মেসেজ পাঠান</span></a>
+<a href="tel:+8801780246863">কল করে অর্ডার করুন<span>01780-246863</span></a>
+</div>
+</div></section>
+
+<section class="soft" id="faq"><div class="wrap">
+<h2>সাধারণ জিজ্ঞাসা</h2>
+<p class="sub">আরও জানতে কল করুন 01780-246863 নম্বরে।</p>
+<details><summary>ডেলিভারি চার্জ কত?</summary><p>ঢাকার ভিতরে ৳70, ঢাকার বাইরে ৳120। অর্ডার নিশ্চিত করার সময় ফোনে মোট টাকা জানিয়ে দেওয়া হবে।</p></details>
+<details><summary>টাকা কীভাবে দেব?</summary><p>Cash on Delivery — পণ্য হাতে পেয়ে ডেলিভারি ম্যানকে টাকা দেবেন। অগ্রিম টাকা লাগবে না।</p></details>
+<details><summary>পণ্য নষ্ট বা ভুল আসলে কী হবে?</summary><p>ডেলিভারির সময় পণ্য দেখে নিন। নষ্ট, ত্রুটিপূর্ণ বা ভুল পণ্য পেলে ৭ দিনের মধ্যে জানালে যাচাই করে বদলি বা ফেরতের ব্যবস্থা করা হবে।</p></details>
+<details><summary>পাইকারি কিনতে চাইলে?</summary><p>পাইকারি ও সোর্সিংয়ের জন্য আমাদের B2B প্ল্যাটফর্ম SupplySetu দেখুন: <a href="https://supplysetu.pages.dev" target="_blank" rel="noopener" style="color:var(--cta);font-weight:700">supplysetu.pages.dev</a></p></details>
+</div></section>
+
+<section><div class="wrap policy">
+<h2>শর্ত ও নীতিমালা (সংক্ষেপ)</h2>
+<h3>Terms &amp; Conditions</h3>
+<p>সব দাম বাংলাদেশি টাকায় (BDT)। অর্ডার ফোনে নিশ্চিত হওয়ার পরই চূড়ান্ত। ডেলিভারি চার্জ ঢাকায় ৳70, ঢাকার বাইরে ৳120। Cash on Delivery-তে পণ্য পেয়ে মূল্য পরিশোধ করতে হবে। নষ্ট/ত্রুটিপূর্ণ/ভুল পণ্য ৭ দিনের মধ্যে জানালে যাচাই সাপেক্ষে বদলি বা অনুমোদিত ফেরত ৭–১০ কর্মদিবসে দেওয়া হবে। পছন্দ বদলের কারণে ফেরত নেওয়া হয় না। আমাদের ভুল ছাড়া ডেলিভারি চার্জ ফেরতযোগ্য নয়।</p>
+<h3>Privacy Policy</h3>
+<p>অর্ডারের জন্য নাম, মোবাইল নম্বর ও ঠিকানা নেওয়া হয় এবং শুধু অর্ডার ডেলিভারির কাজে ব্যবহার করা হয়। আমরা PIN, OTP বা কার্ডের তথ্য সংগ্রহ করি না।</p>
+<h3>Business Information</h3>
+<p>MALHA SHOP (মালহা শপ) — Fashion, Electronics, Gadgets, Home &amp; Kitchen। ঢাকা, বাংলাদেশ। ফোন: 01780-246863। Facebook: facebook.com/malhashop07</p>
+</div></section>
+
+<footer><div class="wrap">
+<div class="cols">
+<div><h4>MALHA SHOP</h4><p>Your Everyday Shopping Destination। সারা বাংলাদেশে Cash on Delivery।</p></div>
+<div><h4>ক্যাটাগরি</h4><a href="#products">Fashion</a><a href="#products">Electronics</a><a href="#products">Gadgets</a><a href="#products">Home &amp; Kitchen</a></div>
+<div><h4>যোগাযোগ</h4><a href="tel:+8801780246863">01780-246863</a><a href="https://www.facebook.com/malhashop07" target="_blank" rel="noopener">Facebook Page</a><a href="https://supplysetu.pages.dev" target="_blank" rel="noopener">Wholesale — SupplySetu</a></div>
+</div>
+<div class="copy">© 2026 MALHA SHOP, Dhaka, Bangladesh. All rights reserved.</div>
+</div></footer>
+
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS=[
+{id:1,name:"Foldable Portable Electric Kettle 600W",bn:"ভাঁজ করা ইলেকট্রিক কেটলি",cat:"Gadgets",price:899,note:"ব্যবহার শেষে ভাঁজ করে রাখা যায়, জায়গা লাগে কম। হোস্টেল, অফিস, রাতে চা ও বেবি ফুডের জন্য।",grad:"linear-gradient(135deg,#C2410C,#F97316)",mono:"K",tag:"সেরা পণ্য"},
+{id:2,name:"Microplush Electric Heating Pad 30×59cm",bn:"ইলেকট্রিক হিটিং প্যাড",cat:"Electronics",price:1390,note:"কোমর ও পিঠের আরামের জন্য। বয়স্ক বাবা-মায়ের জন্য উপযোগী। এটি কম্বল নয়, সাইজ 30×59cm।",grad:"linear-gradient(135deg,#0B2A5B,#1b4a94)",mono:"H",tag:"সেরা পণ্য"},
+{id:3,name:"Full Face Cover Winter Mask 3-in-1",bn:"ফুল ফেস শীতের মাস্ক",cat:"Fashion",price:349,note:"হুড + মাস্ক + নেক ওয়ার্মার একসাথে, পোলার ফ্লিস। মাফলারসহ বান্ডল ৳549। বাইক ও যাতায়াতের জন্য।",grad:"linear-gradient(135deg,#123a7a,#0E7A3E)",mono:"M",tag:"সেরা পণ্য"},
+{id:4,name:"King Size Winter Comforter 84×92 inch",bn:"কিং সাইজ শীতের কমফোর্টার",cat:"Home & Kitchen",price:1599,note:"বড় সাইজের পলি-ফাইবার কমফোর্টার, শীতে উষ্ণ ঘুমের জন্য।",grad:"linear-gradient(135deg,#5b2a86,#8b46c7)",mono:"C"},
+{id:5,name:"Electric Shoe & Socks Dryer",bn:"ইলেকট্রিক জুতা শুকানোর মেশিন",cat:"Gadgets",price:1090,note:"ভাঁজ করা যায়, টাইমারসহ। ভেজা জুতা ও মোজা শুকাতে সাহায্য করে।",grad:"linear-gradient(135deg,#0e7490,#22a7c6)",mono:"S"},
+{id:6,name:"Flame Mini Humidifier 180ml USB-C",bn:"ফ্লেম মিনি হিউমিডিফায়ার",cat:"Gadgets",price:1290,note:"ডেস্ক ও বেডসাইডের জন্য ছোট হিউমিডিফায়ার, আগুনের শিখার মতো আলোর ইফেক্ট।",grad:"linear-gradient(135deg,#9a3412,#ea580c)",mono:"F"},
+{id:7,name:"360° Rotating Metal Spice Rack",bn:"ঘূর্ণায়মান মসলা র‍্যাক",cat:"Home & Kitchen",price:990,note:"মেটাল লেজি সুসান র‍্যাক — রান্নাঘরের মসলা গুছিয়ে রাখুন, ঘুরিয়ে সহজে নিন।",grad:"linear-gradient(135deg,#3f6212,#65a30d)",mono:"R"},
+{id:8,name:"Black Muffler for Men 6 ft",bn:"কালো মাফলার ৬ ফুট",cat:"Fashion",price:249,note:"শীতে গলা ঢাকার জন্য লম্বা মাফলার। ২টি একসাথে ৳449।",grad:"linear-gradient(135deg,#1f2937,#4b5563)",mono:"M"},
+{id:9,name:"Walton 18W Emergency AC/DC Bulb",bn:"ওয়ালটন ইমার্জেন্সি বাল্ব",cat:"Electronics",price:699,note:"বিদ্যুৎ গেলেও জ্বলে। ২টি একসাথে ৳1,299। হোল্ডারের ধরন অর্ডারের সময় নিশ্চিত করা হবে।",grad:"linear-gradient(135deg,#a16207,#eab308)",mono:"B"},
+{id:10,name:"Sherpa Earflap Beanie Cap Free Size",bn:"শেরপা কানঢাকা টুপি",cat:"Fashion",price:649,note:"ভেতরে শেরপা আস্তর, কান ঢাকা থাকে। ফ্রি সাইজ, শীতে মাথা উষ্ণ রাখে।",grad:"linear-gradient(135deg,#7c2d12,#b45309)",mono:"B"}
+];
+const CATS=["সব","Fashion","Electronics","Gadgets","Home & Kitchen"];
+const CATINFO={
+"Fashion":{bn:"পোশাক ও শীতের আইটেম",path:"M9 3L4 7l3 3v11h10V10l3-3-5-4a3 3 0 0 1-6 0z"},
+"Electronics":{bn:"ইলেকট্রনিক পণ্য",path:"M13 2L4 14h6l-1 8 9-12h-6l1-8z"},
+"Gadgets":{bn:"স্মার্ট গ্যাজেট",path:"M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm5 17a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"},
+"Home & Kitchen":{bn:"ঘর ও রান্নাঘর",path:"M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3l9-8z"}};
+let activeCat="সব",query="",cart={};
+const fmt=n=>"৳"+n.toLocaleString("en-IN");
+const $=id=>document.getElementById(id);
+
+function renderCats(){
+ $("catCards").innerHTML=Object.keys(CATINFO).map(c=>
+  `<button class="cat" onclick="setCat('${c}')"><svg viewBox="0 0 24 24" fill="#C2410C"><path d="${CATINFO[c].path}"/></svg>${c}<small>${CATINFO[c].bn}</small></button>`).join("");
+ $("chips").innerHTML=CATS.map(c=>`<button class="chip ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("");
+}
+function setCat(c){activeCat=c;renderCats();renderGrid();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
+function doSearch(e){e.preventDefault();query=$("searchInput").value.trim().toLowerCase();renderGrid();document.getElementById("products").scrollIntoView({behavior:"smooth"});return false}
+function renderGrid(){
+ const list=PRODUCTS.filter(p=>(activeCat==="সব"||p.cat===activeCat)&&(!query||(p.name+" "+p.bn+" "+p.cat).toLowerCase().includes(query)));
+ $("grid").innerHTML=list.length?list.map(p=>`
+ <article class="card">
+  <div class="thumb" style="background:${p.grad}">${p.tag?`<span class="tag">${p.tag}</span>`:""}<span class="mono">${p.mono}</span></div>
+  <div class="body"><span class="catname">${p.cat}</span><h3>${p.name}</h3><p>${p.note}</p>
+  <div class="price">${fmt(p.price)} <small>Cash on Delivery</small></div>
+  <div class="actions"><button class="btn view" onclick="openProduct(${p.id})">বিস্তারিত</button>
+  <button class="btn buy" onclick="addToCart(${p.id})">কার্টে যোগ করুন</button></div></div>
+ </article>`).join(""):`<div class="empty">কোনো পণ্য পাওয়া যায়নি। অন্য নামে খুঁজুন অথবা কল করুন 01780-246863।</div>`;
+}
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function addToCart(id){cart[id]=(cart[id]||0)+1;$("cartCount").textContent=cartCount();toast("কার্টে যোগ হয়েছে")}
+function openSheet(html){$("sheet").innerHTML=html;$("overlay").classList.add("open")}
+function closeSheet(){$("overlay").classList.remove("open")}
+$("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeSheet()});
+
+function openProduct(id){
+ const p=PRODUCTS.find(x=>x.id===id);
+ openSheet(`<button class="close" onclick="closeSheet()">×</button>
+ <div class="thumb" style="background:${p.grad};border-radius:14px;margin-bottom:14px"><span class="mono">${p.mono}</span></div>
+ <span class="catname" style="font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase">${p.cat}</span>
+ <h3>${p.name}</h3><p style="color:var(--muted)">${p.bn}</p>
+ <p style="margin:10px 0">${p.note}</p>
+ <div class="price">${fmt(p.price)} <small>Cash on Delivery · ডেলিভারি ঢাকায় ৳70, বাইরে ৳120</small></div>
+ <button class="bigbtn" onclick="addToCart(${p.id});openCart()">অর্ডার করুন</button>
+ <a class="greenbtn" href="tel:+8801780246863">কল করে অর্ডার: 01780-246863</a>`);
+}
+function cartTotals(area){
+ let sub=0;for(const id in cart){sub+=PRODUCTS.find(p=>p.id==id).price*cart[id]}
+ const delivery=sub===0?0:(area==="dhaka"?70:120);
+ return{sub,delivery,grand:sub+delivery};
+}
+function openCart(){
+ const ids=Object.keys(cart);
+ if(!ids.length){openSheet(`<button class="close" onclick="closeSheet()">×</button><h3>কার্ট খালি</h3><p style="color:var(--muted);margin-top:8px">পণ্য বেছে কার্টে যোগ করুন, তারপর এখান থেকে অর্ডার করুন।</p>`);return}
+ const lines=ids.map(id=>{const p=PRODUCTS.find(x=>x.id==id);return `
+  <div class="cartline"><div><b>${p.name}</b><br><span style="color:var(--muted)">${fmt(p.price)} × ${cart[id]}</span><br>
+  <span class="qty"><button onclick="changeQty(${id},-1)">−</button>${cart[id]}<button onclick="changeQty(${id},1)">+</button></span></div>
+  <b>${fmt(p.price*cart[id])}</b></div>`}).join("");
+ const t=cartTotals("dhaka");
+ openSheet(`<button class="close" onclick="closeSheet()">×</button><h3>আপনার কার্ট</h3>${lines}
+ <label>ডেলিভারি এলাকা</label>
+ <div class="radio">
+  <label><input type="radio" name="area" value="dhaka" checked onchange="updateTotals()">ঢাকার ভিতরে ৳70</label>
+  <label><input type="radio" name="area" value="outside" onchange="updateTotals()">ঢাকার বাইরে ৳120</label>
+ </div>
+ <div class="totals" id="totals"></div>
+ <h3 style="margin-top:18px">অর্ডারের তথ্য</h3>
+ <label>আপনার নাম *</label><input type="text" id="fName" placeholder="পুরো নাম">
+ <label>মোবাইল নম্বর *</label><input type="tel" id="fPhone" placeholder="01XXXXXXXXX">
+ <label>ঠিকানা *</label><textarea id="fAddress" rows="2" placeholder="বাসা/হোল্ডিং, রোড, এলাকা"></textarea>
+ <label>জেলা *</label><input type="text" id="fDistrict" placeholder="যেমন: ঢাকা">
+ <button class="bigbtn" onclick="placeOrder()">অর্ডার পাঠান (Cash on Delivery)</button>
+ <div id="orderMsg"></div>
+ <div id="orderActions"></div>`);
+ updateTotals();
+}
+function changeQty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];$("cartCount").textContent=cartCount();openCart()}
+function updateTotals(){
+ const area=document.querySelector('input[name=area]:checked').value;
+ const t=cartTotals(area);
+ $("totals").innerHTML=`<div><span>পণ্যের দাম</span><span>${fmt(t.sub)}</span></div>
+ <div><span>ডেলিভারি চার্জ</span><span>${fmt(t.delivery)}</span></div>
+ <div class="grand"><span>সর্বমোট (COD)</span><span>${fmt(t.grand)}</span></div>`;
+}
+function placeOrder(){
+ const name=$("fName").value.trim(),phone=$("fPhone").value.trim(),addr=$("fAddress").value.trim(),dist=$("fDistrict").value.trim();
+ if(!name||!phone||!addr||!dist){toast("সব তথ্য দিন");return}
+ const area=document.querySelector('input[name=area]:checked').value;
+ const t=cartTotals(area);
+ const items=Object.keys(cart).map(id=>{const p=PRODUCTS.find(x=>x.id==id);return `- ${p.name} × ${cart[id]} = ${fmt(p.price*cart[id])}`}).join("\n");
+ const msg=`আসসালামু আলাইকুম, MALHA SHOP থেকে অর্ডার করতে চাই।\n\nপণ্য:\n${items}\n\nপণ্যের দাম: ${fmt(t.sub)}\nডেলিভারি চার্জ (${area==="dhaka"?"ঢাকার ভিতরে":"ঢাকার বাইরে"}): ${fmt(t.delivery)}\nসর্বমোট (Cash on Delivery): ${fmt(t.grand)}\n\nনাম: ${name}\nমোবাইল: ${phone}\nঠিকানা: ${addr}\nজেলা: ${dist}`;
+ const box=$("orderMsg");box.textContent=msg;box.style.display="block";
+ $("orderActions").innerHTML=`
+ <button class="bigbtn" onclick="copyOrder()">অর্ডার মেসেজ কপি করুন</button>
+ <a class="greenbtn" href="https://www.facebook.com/malhashop07" target="_blank" rel="noopener">Facebook Page-e মেসেজ পাঠান</a>
+ <a class="greenbtn" style="background:var(--navy)" href="tel:+8801780246863">কল করে নিশ্চিত করুন: 01780-246863</a>
+ <p style="color:var(--muted);font-size:14px;margin-top:10px">মেসেজটি কপি করে Facebook Page-e পাঠান অথবা কল করুন। আমরা ফোনে অর্ডার নিশ্চিত করব।</p>`;
+ window._orderMsg=msg;
+ box.scrollIntoView({behavior:"smooth"});
+}
+function copyOrder(){
+ if(navigator.clipboard&&window._orderMsg){navigator.clipboard.writeText(window._orderMsg).then(()=>toast("কপি হয়েছে"))}
+ else toast("মেসেজটি সিলেক্ট করে কপি করুন");
+}
+renderCats();renderGrid();
+</script>
+</body>
+</html>
