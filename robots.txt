@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mdhossainmahamuddm-dev.github.io/malha-shop-website/sitemap.xml
