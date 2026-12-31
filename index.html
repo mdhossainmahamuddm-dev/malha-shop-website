@@ -177,6 +177,12 @@ input[type=text],input[type=tel],textarea,select{width:100%;padding:12px;border:
 .bigbtn{width:100%;background:var(--cta);color:#fff;padding:15px;border-radius:12px;font-weight:800;font-size:16px;margin-top:16px}
 .greenbtn{width:100%;background:var(--green);color:#fff;padding:13px;border-radius:12px;font-weight:700;margin-top:10px;text-align:center;display:block}
 .navybtn{width:100%;background:var(--navy);color:#fff;padding:13px;border-radius:12px;font-weight:700;margin-top:10px;text-align:center;display:block}
+.fieldErr{border-color:#D92D20!important;box-shadow:0 0 0 2px rgba(217,45,32,.18)}
+.errText{color:#D92D20;font-size:13px;font-weight:700;margin-top:4px;display:none}
+.wabtn{width:100%;background:#0E7A3E;color:#fff;padding:15px;border-radius:12px;font-weight:800;font-size:16px;margin-top:12px;text-align:center;display:block}
+.confirmBox{border:1.5px solid var(--green);background:#eefaf2;border-radius:12px;padding:16px;margin-top:16px;text-align:center}
+.confirmBox b{color:var(--navy);font-size:18px;display:block}
+.confirmBox .ono{font-size:20px;font-weight:800;color:var(--cta);margin:6px 0}
 #orderMsg{white-space:pre-wrap;background:var(--soft);border:1px dashed var(--border);border-radius:12px;padding:14px;font-size:14px;margin-top:14px;display:none}
 .floatCart{position:fixed;right:0;top:42%;z-index:60;background:var(--navy);color:#fff;border-radius:14px 0 0 14px;padding:12px 10px;text-align:center;box-shadow:0 6px 20px rgba(11,42,91,.35);min-width:64px}
 .floatCart svg{width:24px;height:24px;fill:#fff}
@@ -694,7 +700,7 @@ function openCheckout(keep){
   <label><input type="radio" name="area" value="outside" ${old&&old.area==="outside"?"checked":""} onchange="updateTotals()">ঢাকার বাইরে ৳120</label>
  </div>
  <label>আপনার নাম *</label><input type="text" id="fName" placeholder="পুরো নাম" value="${old?old.n.replace(/"/g,"&quot;"):""}">
- <label>মোবাইল নম্বর *</label><input type="tel" id="fPhone" placeholder="01XXXXXXXXX" value="${old?old.p.replace(/"/g,"&quot;"):""}">
+ <label>মোবাইল নম্বর *</label><input type="tel" inputmode="numeric" maxlength="14" id="fPhone" placeholder="01XXXXXXXXX" oninput="clearPhoneErr()" value="${old?old.p.replace(/"/g,"&quot;"):""}"><div class="errText" id="phoneErr">সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)</div>
  <label>সম্পূর্ণ ঠিকানা *</label><textarea id="fAddress" rows="2" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, থানা">${old?old.a:""}</textarea>
  <label>জেলা *</label>
  <select id="fDistrict"><option value="">জেলা বেছে নিন</option>
@@ -708,22 +714,47 @@ function openCheckout(keep){
  </div>`;
  updateTotals();
 }
+const ORDER_SHEET_ENDPOINT=""; // Google Apps Script web app URL bosale order auto Sheet-e save hbe
+const SITE_BASE="https://mdhossainmahamuddm-dev.github.io/malha-shop-website/";
+function clearPhoneErr(){const e=$("phoneErr");if(e)e.style.display="none";const i=$("fPhone");if(i)i.classList.remove("fieldErr")}
+function markErr(id,bad){const el=$(id);if(el)el.classList.toggle("fieldErr",!!bad);return bad}
+function sendOrderToSheet(payload){
+ if(!ORDER_SHEET_ENDPOINT)return Promise.resolve(false);
+ return fetch(ORDER_SHEET_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).then(()=>true).catch(()=>false);
+}
 function placeOrder(){
- const name=$("fName").value.trim(),phone=$("fPhone").value.trim(),addr=$("fAddress").value.trim(),dist=$("fDistrict").value;
- if(!name||!phone||!addr||!dist){toast("নাম, মোবাইল, ঠিকানা ও জেলা দিন");return}
- if(phone.replace(/\D/g,"").length<11){toast("সঠিক মোবাইল নম্বর দিন");return}
+ const name=$("fName").value.trim(),addr=$("fAddress").value.trim(),dist=$("fDistrict").value;
+ let phone=$("fPhone").value.replace(/\D/g,"");
+ if(phone.startsWith("880"))phone="0"+phone.slice(3);
+ const phoneBad=!/^01[3-9]\d{8}$/.test(phone);
+ markErr("fName",!name);markErr("fAddress",!addr);markErr("fDistrict",!dist);
+ if(phoneBad){$("fPhone").classList.add("fieldErr");$("phoneErr").style.display="block";$("fPhone").focus();toast("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন");return}
+ clearPhoneErr();
+ if(!name||!addr||!dist){toast("নাম, ঠিকানা ও জেলা দিন");return}
  const area=document.querySelector('input[name=area]:checked').value;
  const t=cartTotals(area);
- const items=Object.keys(cart).map(id=>{const p=PRODUCTS.find(x=>x.id==id);return `- ${p.name} × ${cart[id]} = ${fmt(p.price*cart[id])}`}).join("\n");
- const msg=`আসসালামু আলাইকুম, MALHA SHOP থেকে অর্ডার করতে চাই।\n\nপণ্য:\n${items}\n\nপণ্যের দাম: ${fmt(t.sub)}\nডেলিভারি চার্জ (${area==="dhaka"?"ঢাকার ভিতরে":"ঢাকার বাইরে"}): ${fmt(t.delivery)}\nসর্বমোট (Cash on Delivery): ${fmt(t.grand)}\n\nনাম: ${name}\nমোবাইল: ${phone}\nঠিকানা: ${addr}\nজেলা: ${dist}`;
+ const now=new Date();
+ const ymd=now.toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"}).replace(/-/g,"");
+ const orderNo="MS-"+ymd+"-"+Math.floor(1000+Math.random()*9000);
+ const dateStr=now.toLocaleString("en-GB",{timeZone:"Asia/Dhaka"});
+ const lines=Object.keys(cart).map(id=>{const p=PRODUCTS.find(x=>x.id==id);return{p:p,qty:cart[id]}});
+ const items=lines.map(l=>`- ${l.p.name} × ${l.qty} = ${fmt(l.p.price*l.qty)}`).join("\n");
+ const photoLinks=lines.map(l=>l.p.img.startsWith("http")?l.p.img:SITE_BASE+l.p.img).join(" | ");
+ const productText=lines.map(l=>`${l.p.name} × ${l.qty}`).join(", ");
+ const msg=`আসসালামু আলাইকুম, MALHA SHOP থেকে অর্ডার করতে চাই।\nঅর্ডার নম্বর: ${orderNo}\n\nপণ্য:\n${items}\n\nপণ্যের দাম: ${fmt(t.sub)}\nডেলিভারি চার্জ (${area==="dhaka"?"ঢাকার ভিতরে":"ঢাকার বাইরে"}): ${fmt(t.delivery)}\nসর্বমোট (Cash on Delivery): ${fmt(t.grand)}\n\nনাম: ${name}\nমোবাইল: ${phone}\nঠিকানা: ${addr}\nজেলা: ${dist}`;
+ const payload={date:dateStr,orderNo:orderNo,name:name,phone:phone,address:addr,district:dist,product:productText,photo:photoLinks,total:t.grand};
+ sendOrderToSheet(payload);
  const box=$("orderMsg");box.textContent=msg;box.style.display="block";
  $("orderActions").innerHTML=`
+ <div class="confirmBox"><b>✅ অর্ডার পেয়েছি!</b><div class="ono">${orderNo}</div>
+ <div>সর্বমোট (Cash on Delivery): <b style="display:inline;font-size:16px">${fmt(t.grand)}</b></div>
+ <p style="color:var(--muted);font-size:14px;margin-top:8px">নিচের WhatsApp বাটনে চাপ দিয়ে অর্ডারটি পাঠান। আমরা ফোনে নিশ্চিত করলেই ডেলিভারি পাঠানো হবে।</p></div>
+ <a class="wabtn" href="https://wa.me/8801780246863?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp-এ অর্ডার পাঠান</a>
  <button class="bigbtn" onclick="copyOrder()">অর্ডার মেসেজ কপি করুন</button>
  <a class="greenbtn" style="background:#1877F2" href="https://www.facebook.com/malhashop07" target="_blank" rel="noopener">Facebook Page-e মেসেজ পাঠান</a>
- <a class="navybtn" href="tel:+8801780246863">কল করে নিশ্চিত করুন: 01780-246863</a>
- <p style="color:var(--muted);font-size:14px;margin-top:10px">কপি করা মেসেজটি Facebook Page-e পাঠান অথবা কল করুন। আমরা ফোনে অর্ডার নিশ্চিত করলেই ডেলিভারি পাঠানো হবে।</p>`;
+ <a class="navybtn" href="tel:+8801780246863">কল করে নিশ্চিত করুন: 01780-246863</a>`;
  window._orderMsg=msg;
- box.scrollIntoView({behavior:"smooth"});
+ $("orderActions").scrollIntoView({behavior:"smooth"});
 }
 function copyOrder(){
  if(navigator.clipboard&&window._orderMsg){navigator.clipboard.writeText(window._orderMsg).then(()=>toast("কপি হয়েছে"))}
